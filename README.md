@@ -1,5 +1,7 @@
 <div align="center">
 
+# Toi cai README cung vai cot ra, noi chung la tk chu tut phe vat
+# Up len github cho 1 minh tk Tuan Anh su dung
 # ✦ agy cua Dung
 
 **Bộ giao diện tùy biến toàn diện & tối ưu hiệu năng cho Google Antigravity 2.x (Windows)**
