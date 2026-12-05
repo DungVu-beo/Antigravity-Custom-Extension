@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>agy cua Dung · Theme Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ui-bg: #0c1018;
+    --ui-panel: #131926;
+    --ui-card: #1a2233;
+    --ui-border: rgba(148, 163, 184, 0.16);
+    --ui-text: #eef2f7;
+    --ui-muted: #94a3b8;
+    --ui-accent: #e6c384;
+    --ui-accent-2: #7aa89f;
+    --ui-danger: #f87171;
+    --ui-success: #4ade80;
+    --ui-warn: #fbbf24;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    overflow: hidden;
+  }
+
+  .app-shell {
+    display: grid;
+    grid-template-rows: 58px 1fr;
+    height: 100vh;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: rgba(15, 20, 31, 0.92);
+    border-bottom: 1px solid var(--ui-border);
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #e6c384, #7aa89f);
+    color: #0f141d;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: 0 2px 10px rgba(230, 195, 132, 0.25);
+  }
+
+  .status-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    border: 1px solid var(--ui-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ui-muted);
+    cursor: default;
+  }
+  .pill.ok { border-color: rgba(74, 222, 128, 0.35); color: #bbf7d0; background: rgba(74, 222, 128, 0.08); }
+  .pill.warn { border-color: rgba(251, 191, 36, 0.35); color: #fde68a; background: rgba(251, 191, 36, 0.08); cursor: pointer; }
+  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    border: 1px solid var(--ui-border);
+    background: var(--ui-card);
+    color: var(--ui-text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 140ms ease;
+    font-family: inherit;
+  }
+  .btn:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.3); background: #222c42; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
+  .btn-primary {
+    background: linear-gradient(135deg, #e6c384, #d4a862);
+    color: #14161d;
+    border: none;
+    font-weight: 700;
+    padding: 8px 16px;
+    box-shadow: 0 3px 14px rgba(230, 195, 132, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    background: linear-gradient(135deg, #ecd099, #dfb46e);
+  }
+  .btn-danger {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: rgba(248, 113, 113, 0.3);
+    color: #fca5a5;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: rgba(248, 113, 113, 0.22);
+    border-color: rgba(248, 113, 113, 0.5);
+  }
+
+  /* Main Workspace */
+  .main-grid {
+    display: grid;
+    grid-template-columns: clamp(330px, 34vw, 430px) minmax(0, 1fr);
+    height: calc(100vh - 58px);
+    overflow: hidden;
+  }
+
+  /* Left Control Pane */
+  .controls-pane {
+    background: var(--ui-panel);
+    border-right: 1px solid var(--ui-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 10px 14px 0;
+    gap: 6px;
+    border-bottom: 1px solid var(--ui-border);
+    background: rgba(12, 16, 24, 0.35);
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--ui-muted);
+    padding: 8px 6px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 140ms;
+    font-family: inherit;
+  }
+  .tab-btn:hover { color: var(--ui-text); }
+  .tab-btn.active {
+    color: var(--ui-accent);
+    border-bottom-color: var(--ui-accent);
+  }
+
+  .controls-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .controls-scroll::-webkit-scrollbar { width: 7px; }
+  .controls-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 99px; }
+
+  .tab-panel { display: none; flex-direction: column; gap: 16px; }
+  .tab-panel.active { display: flex; }
+
+  .section {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ui-accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Presets Grid */
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .preset-card {
+    background: var(--ui-card);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 150ms ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--ui-text);
+    font-family: inherit;
+  }
+  .preset-card:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+  .preset-card.active {
+    border-color: var(--ui-accent);
+    background: rgba(230, 195, 132, 0.08);
+    box-shadow: 0 0 0 1px rgba(230, 195, 132, 0.35);
+  }
+
+  .preset-swatches {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .preset-name { font-weight: 600; font-size: 12.5px; }
+  .preset-desc { font-size: 11px; color: var(--ui-muted); line-height: 1.35; }
+
+  .fx-controls-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 11px;
+    border-radius: 10px;
+    background: rgba(9, 13, 22, 0.65);
+    border: 1px solid var(--ui-border);
+  }
+  .fx-toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--ui-border);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 11.5px;
+    color: var(--ui-text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-chip input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--ui-accent);
+    cursor: pointer;
+  }
+
+  /* Sliders */
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .slider-val {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ui-accent);
+    font-size: 11.5px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--ui-accent);
+    cursor: pointer;
+    height: 5px;
+  }
+
+  .field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field-label {
+    font-size: 12px;
+    color: var(--ui-muted);
+    font-weight: 500;
+  }
+  select, input[type="text"] {
+    background: #0e131e;
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    outline: none;
+    width: 100%;
+  }
+  select:focus, input[type="text"]:focus {
+    border-color: var(--ui-accent);
+  }
+
+  /* Dropzones & Assets */
+  .asset-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dropzone {
+    border: 1.5px dashed rgba(148, 163, 184, 0.35);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(12, 16, 24, 0.55);
+    cursor: pointer;
+    transition: all 140ms;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--ui-accent);
+    background: rgba(230, 195, 132, 0.06);
+  }
+  .asset-thumb {
+    width: 58px;
+    height: 44px;
+    border-radius: 7px;
+    background: #090c12;
+    border: 1px solid var(--ui-border);
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    color: var(--ui-muted);
+  }
+  .asset-thumb.square { width: 44px; height: 44px; }
+  .asset-info { flex: 1; min-width: 0; }
+  .asset-title { font-weight: 600; font-size: 12px; }
+  .asset-sub { font-size: 11px; color: var(--ui-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Remielle GIF Strip */
+  .gif-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .gif-card {
+    background: #0e131e;
+    border: 1px solid var(--ui-border);
+    border-radius: 9px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .gif-card img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .gif-card-name { font-size: 11px; font-weight: 600; }
+  .gif-card-btns { display: flex; gap: 4px; width: 100%; }
+  .gif-card-btns button {
+    flex: 1;
+    padding: 3px 4px;
+    font-size: 10.5px;
+    border-radius: 5px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-card);
+    color: var(--ui-text);
+    cursor: pointer;
+  }
+  .gif-card-btns button:hover { border-color: var(--ui-accent); color: var(--ui-accent); }
+
+  /* Color Pickers */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .color-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0e131e;
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  .color-item input[type="color"] {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  .color-meta { flex: 1; min-width: 0; }
+  .color-name { font-size: 11px; color: var(--ui-muted); }
+  .color-hex { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 500; }
+
+  /* Right Preview Stage */
+  .preview-stage {
+    background: #080b10;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 14px 18px 18px;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .segmented {
+    display: inline-flex;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--ui-muted);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .seg-btn.active {
+    background: var(--ui-card);
+    color: var(--ui-text);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  .preview-meta {
+    font-size: 11.5px;
+    color: var(--ui-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Antigravity Mockup Window */
+  .agy-window {
+    flex: 1;
+    min-width: 0;
+    container-type: inline-size;
+    container-name: agywin;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    background-color: var(--pv-chrome-bg, #131720);
+    color: var(--pv-text, #eae6d3);
+  }
+
+  .agy-wp-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .agy-scrim-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .agy-titlebar {
+    position: relative;
+    z-index: 3;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-size: 11.5px;
+    color: var(--pv-chrome-fg, #eae6d3);
+    background: var(--pv-titlebar-bg, rgba(14, 18, 26, 0.78));
+    backdrop-filter: var(--pv-blur, none);
+    -webkit-backdrop-filter: var(--pv-blur, none);
+  }
+
+  .agy-win-dots { display: flex; gap: 10px; opacity: 0.75; font-size: 12px; }
+
+  .agy-workspace {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) 200px;
+    gap: 6px;
+    padding: 6px;
+    min-height: 0;
+  }
+  @container agywin (max-width: 760px) {
+    .agy-workspace {
+      grid-template-columns: 145px minmax(0, 1fr);
+    }
+    .agy-inspector {
+      display: none !important;
+    }
+  }
+  @container agywin (max-width: 490px) {
+    .agy-workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .agy-sidebar {
+      display: none !important;
+    }
+  }
+
+  .agy-sidebar {
+    background: var(--pv-sidebar-bg);
+    border: 1px solid var(--pv-sidebar-border);
+    border-radius: var(--pv-radius, 14px);
+    backdrop-filter: var(--pv-blur, none);
+    -webkit-backdrop-filter: var(--pv-blur, none);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .agy-cta {
+    padding: 7px 10px;
+    border-radius: calc(var(--pv-radius, 14px) - 4px);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid var(--pv-aqua-border);
+    background: var(--pv-cta-bg);
+    color: var(--pv-text);
+  }
+
+  .agy-folder {
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    background: var(--pv-folder-bg);
+    color: var(--pv-text-muted);
+    font-weight: 600;
+  }
+
+  .agy-conv-item {
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    color: var(--pv-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .agy-conv-item.active {
+    background: var(--pv-sel-bg);
+    border: 1px solid var(--pv-pri-border);
+    color: var(--pv-text);
+    font-weight: 500;
+  }
+
+  .agy-main {
+    border: 1px solid var(--pv-pane-border);
+    border-radius: var(--pv-radius, 14px);
+    display: flex;
+    flex-direction: column;
+    padding: 14px 20px 14px;
+    gap: 12px;
+    overflow: visible;
+    min-height: 0;
+  }
+
+  .agy-user-wrap {
+    align-self: flex-end;
+    max-width: 78%;
+    position: relative;
+    margin-top: calc(var(--pv-av-size, 36px) * 0.55);
+    margin-right: 10px;
+    margin-left: 14px;
+  }
+  .agy-user-avatar {
+    position: absolute;
+    top: calc(var(--pv-av-size, 36px) * -0.58);
+    right: -8px;
+    width: var(--pv-av-size, 36px);
+    height: var(--pv-av-size, 36px);
+    border-radius: calc(var(--pv-av-size, 36px) * 0.18);
+    transform: rotate(var(--pv-av-rot, 18deg));
+    background-size: cover;
+    background-position: center;
+    border: 1.5px solid var(--pv-aqua-border);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    z-index: 0;
+  }
+  .agy-user-bubble {
+    position: relative;
+    z-index: 1;
+    padding: 9px 13px;
+    border-radius: calc(var(--pv-radius, 14px) + 2px);
+    background: var(--pv-user-bubble-bg);
+    border: 1px solid var(--pv-aqua-border);
+    backdrop-filter: var(--pv-blur, none);
+    -webkit-backdrop-filter: var(--pv-blur, none);
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-family: var(--pv-font-body, inherit);
+    overflow: hidden;
+  }
+  .agy-user-bubble-text { position: relative; z-index: 2; }
+
+  .agy-agent-wrap {
+    position: relative;
+    margin-top: calc(var(--pv-av-size, 36px) * 0.5);
+    margin-left: 6px;
+  }
+  .agy-agent-avatar {
+    position: absolute;
+    top: calc(var(--pv-av-size, 36px) * -0.55);
+    left: 0;
+    width: var(--pv-av-size, 36px);
+    height: var(--pv-av-size, 36px);
+    border-radius: calc(var(--pv-av-size, 36px) * 0.18);
+    transform: rotate(calc(var(--pv-av-rot, 18deg) * -1));
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    z-index: 0;
+  }
+  .agy-agent-card {
+    position: relative;
+    z-index: 1;
+    background: var(--pv-card-bg);
+    border: 1px solid var(--pv-card-border);
+    border-radius: calc(var(--pv-radius, 14px) - 2px);
+    backdrop-filter: var(--pv-blur, none);
+    -webkit-backdrop-filter: var(--pv-blur, none);
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.62;
+    font-family: var(--pv-font-body, inherit);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .agy-agent-card h4 {
+    margin: 0;
+    font-size: 14px;
+    font-family: var(--pv-font-heading, inherit);
+    color: var(--pv-chrome-fg);
+  }
+  .agy-inline-code {
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--pv-inline-code-bg);
+    color: var(--pv-primary);
+    font-family: var(--pv-font-mono, monospace);
+    font-size: 11.5px;
+  }
+  .agy-code-block {
+    background: var(--pv-code-bg);
+    border: 1px solid var(--pv-aqua-border);
+    border-radius: calc(var(--pv-radius, 14px) - 4px);
+    overflow: hidden;
+    font-family: var(--pv-font-mono, monospace);
+    font-size: 11.5px;
+  }
+  .agy-code-head {
+    padding: 4px 10px;
+    background: var(--pv-code-head-bg);
+    color: var(--pv-primary);
+    font-size: 10.5px;
+    border-bottom: 1px solid var(--pv-aqua-border);
+  }
+  .agy-code-body {
+    padding: 8px 10px;
+    line-height: 1.5;
+  }
+
+  .agy-composer-rim {
+    position: relative;
+    overflow: visible;
+    margin-top: auto;
+    padding: 1px;
+    border-radius: calc(var(--pv-radius, 14px) + 2px);
+    background: var(--pv-composer-rim);
+  }
+  .agy-composer-inner {
+    position: relative;
+    z-index: 1;
+    border-radius: calc(var(--pv-radius, 14px) + 1px);
+    background: var(--pv-composer-bg);
+    backdrop-filter: var(--pv-blur, none);
+    -webkit-backdrop-filter: var(--pv-blur, none);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--pv-text-muted);
+  }
+  .agy-composer-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    color: var(--pv-text) !important;
+    font-size: 12px !important;
+    font-family: inherit !important;
+    padding: 0 !important;
+  }
+  .agy-composer-input::placeholder { color: var(--pv-text-muted); opacity: 0.78; }
+  .agy-send-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: var(--pv-primary);
+    color: var(--pv-primary-fg);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 2px 10px var(--pv-primary-glow);
+  }
+
+  /* Right Side Panel Mockup */
+  .agy-sidepanel {
+    background: var(--pv-pane-bg);
+    border: 1px solid var(--pv-aqua-border);
+    border-radius: var(--pv-radius, 14px);
+    backdrop-filter: var(--pv-blur, none);
+    -webkit-backdrop-filter: var(--pv-blur, none);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+  }
+  .agy-diff-line {
+    font-family: var(--pv-font-mono, monospace);
+    font-size: 11px;
+    padding: 4px 6px;
+    border-radius: 5px;
+  }
+  .agy-diff-add { background: rgba(152, 187, 108, 0.14); border-left: 2px solid var(--pv-accent-green); }
+  .agy-diff-del { background: rgba(228, 104, 118, 0.15); border-left: 2px solid var(--pv-accent-pink); }
+
+  /* Loading Screen Preview */
+  .agy-loading-view {
+    display: none;
+    position: relative;
+    z-index: 4;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .agy-loading-view.active { display: flex; }
+  .agy-workspace.hidden { display: none; }
+
+  .ld-emblem { width: 80px; height: 80px; margin-bottom: 18px; animation: ldFloat 3.2s ease-in-out infinite; }
+  @keyframes ldFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .ld-title { font-size: 11px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 12px; }
+  .ld-bar { width: 170px; height: 3px; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  .ld-fill { width: 48%; height: 100%; border-radius: 99px; animation: ldSlide 1.7s ease-in-out infinite; }
+  @keyframes ldSlide { 0% { transform: translateX(-110%); } 100% { transform: translateX(220%); } }
+  .ld-sub { font-size: 12px; opacity: 0.85; }
+
+  /* Toast & Modal */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 22px;
+    z-index: 9999;
+    background: #161e2e;
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    gap: 8px;
+  }
+  .toast.show { display: flex; }
+  .toast.ok { border-color: rgba(74, 222, 128, 0.45); }
+  .toast.err { border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 9, 15, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 9000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    max-width: 540px;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+  .cmd-box {
+    background: #0a0d14;
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ui-accent);
+    user-select: all;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">AD</div>
+      <div>
+        <div>agy cua Dung</div>
+        <div style="font-size: 11px; color: var(--ui-muted); font-weight: 400;">14 Presets · Ảnh động (GIF/WebP/APNG/AVIF) · WebGL2 · 6 Hiệu ứng Mùa · Quota &amp; Context · CDP 0.1s</div>
+      </div>
+    </div>
+
+    <div class="status-pills">
+      <div id="patchPill" class="pill" title="Nhấn để xem hướng dẫn cài đặt patch app.asar">
+        <span class="pill-dot"></span>
+        <span id="patchPillText">Đang kiểm tra app.asar...</span>
+      </div>
+      <div id="cdpPill" class="pill">
+        <span class="pill-dot"></span>
+        <span id="cdpPillText">CDP...</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="reloadBtn" class="btn" title="Đồng bộ & Reload Antigravity mà không ghi đè config">🔄 Reload Antigravity</button>
+      <button id="applyBtn" class="btn btn-primary">💾 Lưu & Hot-Reload (0.1s)</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- Left Controls -->
+    <aside class="controls-pane">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="presets">🎨 Preset & Hiệu ứng</button>
+        <button class="tab-btn" data-tab="assets">🖼️ Ảnh nền & Avatar</button>
+        <button class="tab-btn" data-tab="colors">🎛️ Màu & Loading</button>
+      </div>
+
+      <div class="controls-scroll">
+        <!-- TAB 1: Presets & Style -->
+        <div id="tab-presets" class="tab-panel active">
+          <div class="section">
+            <div class="section-title">
+              <span>📊 Vòng Quota Gemini &amp; Context Window</span>
+            </div>
+            <div class="fx-controls-box">
+              <div class="fx-toggle-row">
+                <label class="toggle-chip">
+                  <input id="chk-showGeminiQuota" type="checkbox" checked />
+                  <span>Hiện vòng Quota Gemini (5h &amp; W)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input id="chk-showContextWindow" type="checkbox" checked />
+                  <span>Hiện vòng Context Window (Ctx)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">
+              <span>🌌 Hiệu Ứng Nền WebGL2 (Giữ nguyên Wallpaper)</span>
+              <span id="activeEffectLabel" style="font-size:11px; color:var(--ui-muted); text-transform:none;"></span>
+            </div>
+            <div style="font-size:11.5px; color:var(--ui-muted); line-height:1.4;">
+              Hỗ trợ Tinh vân lỏng, Màng nước gợn sóng nhẹ &amp; Sương lụa (60 FPS). Thử rê hoặc nhấn chuột lên Live Preview bên phải!
+            </div>
+            <div id="bgEffectGrid" class="preset-grid"></div>
+            <div class="fx-controls-box">
+              <div class="slider-row">
+                <div class="slider-head"><span>Độ đậm hiệu ứng</span><span id="val-bgEffectIntensity" class="slider-val">85%</span></div>
+                <input id="sl-bgEffectIntensity" type="range" min="0.10" max="1.50" step="0.05" />
+              </div>
+              <div class="fx-toggle-row">
+                <label class="toggle-chip">
+                  <input id="chk-bgEffectInteractHover" type="checkbox" checked />
+                  <span>Tương tác di chuột (Hover)</span>
+                </label>
+                <label class="toggle-chip">
+                  <input id="chk-bgEffectInteractClick" type="checkbox" checked />
+                  <span>Sóng lan khi nhấn (Click)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">
+              <span>❄️ Hiệu Ứng Khung Nhập (Mùa & Lễ Hội)</span>
+              <span id="activeComposerEffectLabel" style="font-size:11px; color:var(--ui-muted); text-transform:none;"></span>
+            </div>
+            <div style="font-size:11.5px; color:var(--ui-muted); line-height:1.4;">
+              Gắn 2 lớp hiệu ứng tinh xảo (viền sóng/tuyết trên đỉnh + đóng băng/bám giọt/họa tiết góc tự tan khi gõ), tự ẩn tuyết gốc để không bị đè. Thử gõ chữ hoặc nhấn Gửi bên phải!
+            </div>
+            <div id="composerEffectGrid" class="preset-grid"></div>
+            <div class="fx-controls-box">
+              <div class="slider-row">
+                <div class="slider-head"><span>Độ đậm hiệu ứng khung nhập</span><span id="val-composerEffectIntensity" class="slider-val">90%</span></div>
+                <input id="sl-composerEffectIntensity" type="range" min="0.20" max="1.50" step="0.05" />
+              </div>
+              <div class="fx-toggle-row">
+                <label class="toggle-chip">
+                  <input id="chk-composerEffectTyping" type="checkbox" checked />
+                  <span>Phản ứng khi gõ & gửi tin</span>
+                </label>
+                <label class="toggle-chip">
+                  <input id="chk-composerEffectCorners" type="checkbox" checked />
+                  <span>Hiệu ứng ánh sáng góc trong</span>
+                </label>
+                <button id="btn-testComposerBurst" type="button" class="btn btn-sm">✨ Test gửi tin</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">
+              <span>14 Bộ Preset Giao Diện</span>
+              <span id="activePresetLabel" style="font-size:11px; color:var(--ui-muted); text-transform:none;"></span>
+            </div>
+            <div id="presetGrid" class="preset-grid"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title"><span>Hiệu Ứng Bề Mặt & Kính Mờ</span></div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Độ mờ kính (Backdrop Blur)</span><span id="val-backdropBlur" class="slider-val">0px</span></div>
+              <input id="sl-backdropBlur" type="range" min="0" max="24" step="1" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Độ đậm Sidebar (Opacity)</span><span id="val-sidebarOpacity" class="slider-val">0.64</span></div>
+              <input id="sl-sidebarOpacity" type="range" min="0.15" max="0.96" step="0.02" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Độ đậm Khung Chat & Thẻ</span><span id="val-cardOpacity" class="slider-val">0.68</span></div>
+              <input id="sl-cardOpacity" type="range" min="0.15" max="0.96" step="0.02" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Độ tối lớp phủ hình nền (Scrim)</span><span id="val-scrimOpacity" class="slider-val">0.48</span></div>
+              <input id="sl-scrimOpacity" type="range" min="0" max="0.90" step="0.02" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Độ bo góc khung (Border Radius)</span><span id="val-borderRadius" class="slider-val">14px</span></div>
+              <input id="sl-borderRadius" type="range" min="4" max="24" step="1" />
+            </div>
+            <div class="field-row">
+              <span class="field-label">Font chữ phản hồi AI (Typography)</span>
+              <select id="sel-fontPreset"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Wallpaper & Avatars -->
+        <div id="tab-assets" class="tab-panel">
+          <div class="section">
+            <div class="section-title"><span>Hình Nền (Wallpaper)</span></div>
+            <div class="asset-box">
+              <div id="wpDropzone" class="dropzone" title="Kéo thả ảnh vào đây hoặc nhấn để chọn file">
+                <div id="wpThumb" class="asset-thumb">Ảnh</div>
+                <div class="asset-info">
+                  <div class="asset-title">Kéo thả ảnh tĩnh / ảnh động (PNG, JPG, GIF, WebP, APNG, AVIF)</div>
+                  <div id="wpStatusText" class="asset-sub">Đang dùng ảnh nhúng hiện tại</div>
+                </div>
+              </div>
+              <input id="wpFileInput" type="file" accept="image/*,.apng,.avif,.webp,.gif" hidden />
+              <div class="btn-group">
+                <button id="wpBrowseNativeBtn" class="btn btn-sm">📁 Duyệt Windows Explorer</button>
+                <button id="wpDefaultBtn" class="btn btn-sm">♻️ Hình nền mặc định</button>
+                <button id="wpNoneBtn" class="btn btn-sm btn-danger">🚫 Tắt hình nền</button>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Vị trí canh ảnh (Background Position)</span>
+                <select id="sel-wallpaperPosition">
+                  <option value="right top">Góc trên bên phải (right top)</option>
+                  <option value="center center">Chính giữa (center center)</option>
+                  <option value="left center">Bên trái (left center)</option>
+                  <option value="center top">Trên cùng giữa (center top)</option>
+                  <option value="center bottom">Dưới cùng giữa (center bottom)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title"><span>Avatar Agent & User</span></div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Kích thước Avatar</span><span id="val-avatarSize" class="slider-val">36px</span></div>
+              <input id="sl-avatarSize" type="range" min="24" max="56" step="1" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-head"><span>Độ nghiêng Avatar</span><span id="val-avatarRotate" class="slider-val">18°</span></div>
+              <input id="sl-avatarRotate" type="range" min="0" max="30" step="1" />
+            </div>
+
+            <!-- Agent Avatar -->
+            <div class="asset-box" style="padding-top:4px; border-top:1px solid var(--ui-border);">
+              <div class="field-label">Avatar Agent (AI)</div>
+              <div id="aaDropzone" class="dropzone">
+                <div id="aaThumb" class="asset-thumb square">AI</div>
+                <div class="asset-info">
+                  <div class="asset-title">Kéo thả ảnh tĩnh / ảnh động (PNG, JPG, GIF, WebP, APNG, AVIF)</div>
+                  <div id="aaStatusText" class="asset-sub">Đang dùng ảnh hiện tại</div>
+                </div>
+              </div>
+              <input id="aaFileInput" type="file" accept="image/*,.apng,.avif,.webp,.gif" hidden />
+              <div class="btn-group">
+                <button id="aaBrowseBtn" class="btn btn-sm">📁 Chọn ảnh</button>
+                <button id="aaStarBtn" class="btn btn-sm">✨ Sao Vector</button>
+                <button id="aaDefaultBtn" class="btn btn-sm">♻️ Mặc định</button>
+                <button id="aaNoneBtn" class="btn btn-sm btn-danger">Ẩn</button>
+              </div>
+            </div>
+
+            <!-- User Avatar -->
+            <div class="asset-box" style="padding-top:4px; border-top:1px solid var(--ui-border);">
+              <div class="field-label">Avatar User (Bạn)</div>
+              <div id="uaDropzone" class="dropzone">
+                <div id="uaThumb" class="asset-thumb square">You</div>
+                <div class="asset-info">
+                  <div class="asset-title">Kéo thả ảnh tĩnh / ảnh động (PNG, JPG, GIF, WebP, APNG, AVIF)</div>
+                  <div id="uaStatusText" class="asset-sub">Đang dùng ảnh hiện tại</div>
+                </div>
+              </div>
+              <input id="uaFileInput" type="file" accept="image/*,.apng,.avif,.webp,.gif" hidden />
+              <div class="btn-group">
+                <button id="uaBrowseBtn" class="btn btn-sm">📁 Chọn ảnh</button>
+                <button id="uaDefaultBtn" class="btn btn-sm">♻️ Mặc định</button>
+                <button id="uaNoneBtn" class="btn btn-sm btn-danger">Ẩn</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="remielleSection" class="section" style="display:none;">
+            <div class="section-title">
+              <span>Chọn nhanh GIF Remielle (Từ workspace)</span>
+            </div>
+            <div id="remielleGrid" class="gif-strip"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Detailed Colors & Loading -->
+        <div id="tab-colors" class="tab-panel">
+          <div class="section">
+            <div class="section-title"><span>Màn Hình Loading Khởi Động</span></div>
+            <div class="field-row">
+              <span class="field-label">Tiêu đề (Title)</span>
+              <input id="inp-loadingTitle" type="text" placeholder="Antigravity" />
+            </div>
+            <div class="field-row">
+              <span class="field-label">Dòng phụ (Subtitle)</span>
+              <input id="inp-loadingSub" type="text" placeholder="Ready for workspace..." />
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title"><span>Bảng Màu Dark Mode</span></div>
+            <div id="darkColorGrid" class="color-grid"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title"><span>Bảng Màu Light Mode</span></div>
+            <div id="lightColorGrid" class="color-grid"></div>
+          </div>
+
+          <div class="section">
+            <div class="section-title"><span>Sao Lưu & Khôi Phục Config</span></div>
+            <div class="btn-group">
+              <button id="exportJsonBtn" class="btn btn-sm">⬇️ Xuất JSON</button>
+              <button id="importJsonBtn" class="btn btn-sm">⬆️ Nhập JSON</button>
+              <input id="importJsonInput" type="file" accept=".json" hidden />
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Interactive Live Preview -->
+    <section class="preview-stage">
+      <div class="preview-toolbar">
+        <div class="segmented">
+          <button class="seg-btn active" data-mode="dark">🌙 Dark Mode</button>
+          <button class="seg-btn" data-mode="light">☀️ Light Mode</button>
+          <button class="seg-btn" data-mode="loading">⏳ Loading Screen</button>
+        </div>
+        <div id="previewMeta" class="preview-meta">Live Preview</div>
+      </div>
+
+      <div id="agyWindow" class="agy-window">
+        <div id="agyWpLayer" class="agy-wp-layer"></div>
+        <div id="agyScrimLayer" class="agy-scrim-layer"></div>
+
+        <div class="agy-titlebar">
+          <span style="font-weight: 600;">Antigravity — Live Theme Preview</span>
+          <div class="agy-win-dots"><span>—</span><span>▢</span><span>✕</span></div>
+        </div>
+
+        <div id="agyWorkspace" class="agy-workspace">
+          <!-- Mock Sidebar -->
+          <div class="agy-sidebar">
+            <div class="agy-cta">+ New Conversation</div>
+            <div class="agy-folder">📁 extensions project</div>
+            <div class="agy-conv-item active">✨ Custom Theme Studio</div>
+            <div class="agy-conv-item">💬 Remielle Companion GIF</div>
+            <div class="agy-conv-item">🎨 Claude Editorial Serif</div>
+            <div class="agy-conv-item" style="margin-top:auto; opacity:0.8;">⚙️ Settings · Customizations</div>
+          </div>
+
+          <!-- Mock Center Chat -->
+          <div class="agy-main">
+            <div id="pvUserWrap" class="agy-user-wrap">
+              <div id="pvUserAvatar" class="agy-user-avatar"></div>
+              <div id="pvUserBubble" class="agy-user-bubble">
+                <div class="agy-user-bubble-text">
+                  Làm cho Antigravity giao diện kính mờ nhẹ và đổi font chữ biên tập dễ đọc nhé!
+                </div>
+              </div>
+            </div>
+
+            <div class="agy-agent-wrap">
+              <div id="pvAgentAvatar" class="agy-agent-avatar"></div>
+              <div class="agy-agent-card">
+                <h4>Antigravity Theme Engine</h4>
+                <div>
+                  Đã áp dụng bảng màu mới, đồng bộ qua <span class="agy-inline-code">LUMINA-CUSTOM-SURFACE</span> và nạp lại qua CDP chỉ trong 0.1s.
+                </div>
+                <div class="agy-code-block">
+                  <div class="agy-code-head">theme.config.json</div>
+                  <div id="pvCodeBody" class="agy-code-body"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="agy-composer-rim" data-agy-composer-preview="1">
+              <div class="agy-composer-inner">
+                <input id="pvComposerInput" class="agy-composer-input" type="text" placeholder="Ask anything, @ to mention, / for workflows..." />
+                <button id="pvSendBtn" class="agy-send-btn" type="button" title="Thử hiệu ứng gửi tin">↑</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mock Right Side Panel -->
+          <div class="agy-sidepanel">
+            <div style="font-weight:600; font-size:12px;">Review · 2 files changed</div>
+            <div class="agy-diff-line agy-diff-del">- background: #131313;</div>
+            <div class="agy-diff-line agy-diff-add">+ backdrop-filter: blur(8px);</div>
+            <div class="agy-diff-line agy-diff-add">+ border-radius: 14px;</div>
+            <div style="font-size:11px; color:var(--pv-text-muted); margin-top:6px;">
+              Mọi thay đổi ở cột bên trái cập nhật trực tiếp tại đây trước khi bạn bấm Lưu & Hot-Reload.
+            </div>
+          </div>
+        </div>
+
+        <!-- Mock Loading Screen -->
+        <div id="agyLoadingView" class="agy-loading-view">
+          <svg class="ld-emblem" viewBox="0 0 96 96" fill="none">
+            <circle id="ldCircle" cx="48" cy="42" r="24" stroke-width="1.25"/>
+            <path id="ldLogo" d="M48 22C34 22 36.5 52 25.5 63.5C21.5 67.5 25.8 68.8 28.6 66.8C39.2 59.5 38.5 46.5 48 46.5C57.5 46.5 56.8 59.5 67.4 66.8C70.2 68.8 74.5 67.5 70.5 63.5C59.5 52 62 22 48 22Z"/>
+            <path id="ldWave2" d="M12 68C22 61 32 61 42 67C52 73 64 73 84 65" stroke-width="2" stroke-linecap="round"/>
+            <path id="ldWave1" d="M16 74C28 68 38 75 50 71C62 67 71 70 80 74" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div id="ldTitle" class="ld-title">ANTIGRAVITY</div>
+          <div id="ldTrack" class="ld-bar"><div id="ldFill" class="ld-fill"></div></div>
+          <div id="ldSub" class="ld-sub">Ready for your workspace...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Patch Instruction Modal -->
+<div id="patchModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div style="font-size:15px; font-weight:700;">Cài đặt Patch cho Antigravity (Chỉ làm 1 lần)</div>
+    <div style="font-size:12.5px; color:var(--ui-muted); line-height:1.5;">
+      Antigravity hiện chưa được patch <code style="color:var(--ui-accent);">app.asar</code>. Hãy mở một cửa sổ <b>PowerShell bên ngoài</b> (hoặc đóng Antigravity rồi click đúp <code style="color:var(--ui-accent);">install.bat</code>) và chạy lệnh sau:
+    </div>
+    <div id="installCmdBox" class="cmd-box"></div>
+    <div style="font-size:12px; color:var(--ui-muted);">
+      Sau khi mở lại Antigravity, mọi thao tác trên Studio này sẽ Hot-Reload ngay lập tức trong 0.1 giây mà không cần đóng ứng dụng nữa.
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+      <button id="copyCmdBtn" class="btn">📋 Copy lệnh</button>
+      <button id="closeModalBtn" class="btn btn-primary">Đã hiểu</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/bgEffects.js"></script>
+<script>
+(() => {
+  const state = {
+    config: null,
+    presets: {},
+    fontPresets: {},
+    bgEffects: {},
+    composerEffects: {},
+    previewEffectCtrl: null,
+    antigravity: {},
+    remielleAssets: [],
+    previewMode: "dark",
+    embeddedAssets: { wallpaper: null, userAvatar: null, agentAvatar: null },
+    pendingAssets: {
+      wallpaperAction: "keep",
+      wallpaperDataUrl: null,
+      userAvatarAction: "keep",
+      userAvatarDataUrl: null,
+      remielleUserFile: null,
+      agentAvatarAction: "keep",
+      agentAvatarDataUrl: null,
+      remielleAgentFile: null,
+    },
+  };
+
+  const DARK_COLOR_LABELS = [
+    ["chromeBg", "Nền Chrome / Gốc"],
+    ["chromeFg", "Chữ Tiêu đề"],
+    ["primary", "Màu Chính (Primary)"],
+    ["accentBlue", "Accent Blue"],
+    ["accentAqua", "Accent Aqua"],
+    ["accentGreen", "Accent Green"],
+    ["accentPink", "Accent Pink"],
+    ["accentViolet", "Accent Violet"],
+    ["surfaceBase", "Nền Card / Khung Chat"],
+    ["sidebarBase", "Nền Sidebar"],
+    ["overlayBase", "Nền Popup / Dialog"],
+    ["scrimBase", "Lớp phủ Scrim"],
+    ["selection", "Nền Chọn / Highlight"],
+    ["text", "Chữ Chính"],
+    ["textMuted", "Chữ Phụ"],
+  ];
+
+  const LIGHT_COLOR_LABELS = [
+    ["chromeBg", "Nền Chrome (Light)"],
+    ["chromeFg", "Chữ Tiêu đề (Light)"],
+    ["primary", "Màu Chính (Light)"],
+    ["surfaceBase", "Nền Card (Light)"],
+    ["sidebarBase", "Nền Sidebar (Light)"],
+    ["overlayBase", "Nền Popup (Light)"],
+    ["scrimBase", "Lớp phủ (Light)"],
+    ["text", "Chữ Chính (Light)"],
+    ["textMuted", "Chữ Phụ (Light)"],
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  function hexToRgb(hex, fb = "17, 22, 31") {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
+    if (!m) return fb;
+    const n = parseInt(m[1], 16);
+    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+  }
+
+  function isLightHex(hex) {
+    const [r, g, b] = hexToRgb(hex, "0,0,0").split(",").map(Number);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.58;
+  }
+
+  function buildSvgStarUrl(bgStops, iconStops) {
+    const [b0, b1, b2] = bgStops && bgStops.length >= 3 ? bgStops : ["#FAF7E6", "#F6ECC9", "#EBE3CC"];
+    const [i0, i1, i2] = iconStops && iconStops.length >= 3 ? iconStops : ["#1F6E97", "#285C84", "#0E3252"];
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">` +
+      `<defs><linearGradient id="kbg" x1="0%" y1="0%" x2="100%" y2="100%">` +
+      `<stop offset="0%" stop-color="${b0}"/><stop offset="55%" stop-color="${b1}"/><stop offset="100%" stop-color="${b2}"/>` +
+      `</linearGradient><linearGradient id="kgem" x1="15%" y1="15%" x2="85%" y2="85%">` +
+      `<stop offset="0%" stop-color="${i0}"/><stop offset="52%" stop-color="${i1}"/><stop offset="100%" stop-color="${i2}"/>` +
+      `</linearGradient></defs><rect width="36" height="36" fill="url(#kbg)"/>` +
+      `<path d="M18 5.5 C18.35 13.6 22.4 17.65 30.5 18 C22.4 18.35 18.35 22.4 18 30.5 C17.65 22.4 13.6 18.35 5.5 18 C13.6 17.65 17.65 13.6 18 5.5 Z" fill="url(#kgem)"/></svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }
+
+  let toastTimer = null;
+  function showToast(msg, type = "ok") {
+    const el = $("toast");
+    el.textContent = msg;
+    el.className = `toast show ${type}`;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = "toast"; }, 4000);
+  }
+
+  function updateStatusUI() {
+    const ag = state.antigravity || {};
+    const patchPill = $("patchPill");
+    if (ag.patched) {
+      patchPill.className = "pill ok";
+      $("patchPillText").textContent = "app.asar đã patch";
+    } else if (ag.installed) {
+      patchPill.className = "pill warn";
+      $("patchPillText").textContent = "Chưa patch app.asar (Nhấn xem)";
+    } else {
+      patchPill.className = "pill";
+      $("patchPillText").textContent = "Không tìm thấy Antigravity";
+    }
+
+    const cdpPill = $("cdpPill");
+    if (ag.cdpActive) {
+      cdpPill.className = "pill ok";
+      $("cdpPillText").textContent = "CDP Hot-Reload sẵn sàng";
+    } else {
+      cdpPill.className = "pill";
+      $("cdpPillText").textContent = "Chưa mở CDP (Dùng Ctrl+R)";
+    }
+  }
+
+  function getPreviewAssetUrls() {
+    const p = state.pendingAssets;
+    let wp = state.embeddedAssets.wallpaper;
+    if (p.wallpaperAction === "none") wp = null;
+    else if (p.wallpaperAction === "default") wp = "/api/default-asset/wallpaper";
+    else if (p.wallpaperAction === "upload") wp = p.wallpaperDataUrl;
+
+    let ua = state.embeddedAssets.userAvatar;
+    if (p.userAvatarAction === "none") ua = null;
+    else if (p.userAvatarAction === "default") ua = "/api/default-asset/userAvatar";
+    else if (p.userAvatarAction === "upload") ua = p.userAvatarDataUrl;
+    else if (p.userAvatarAction === "remielle" && p.remielleUserFile) {
+      ua = `/api/remielle/${encodeURIComponent(p.remielleUserFile)}`;
+    }
+
+    let aa = state.embeddedAssets.agentAvatar;
+    if (p.agentAvatarAction === "none") aa = null;
+    else if (p.agentAvatarAction === "default") aa = "/api/default-asset/agentAvatar";
+    else if (p.agentAvatarAction === "svg_star") {
+      const av = state.config.agentAvatar || {};
+      aa = buildSvgStarUrl(av.bgStops, av.iconStops);
+    } else if (p.agentAvatarAction === "upload") aa = p.agentAvatarDataUrl;
+    else if (p.agentAvatarAction === "remielle" && p.remielleAgentFile) {
+      aa = `/api/remielle/${encodeURIComponent(p.remielleAgentFile)}`;
+    }
+
+    return { wp, ua, aa };
+  }
+
+  function renderPreview() {
+    const cfg = state.config;
+    if (!cfg) return;
+    const isLoading = state.previewMode === "loading";
+    const isLight = state.previewMode === "light";
+    const d = cfg.dark;
+    const l = cfg.light;
+    const st = cfg.style || {};
+    const { wp, ua, aa } = getPreviewAssetUrls();
+
+    $("agyWorkspace").classList.toggle("hidden", isLoading);
+    $("agyLoadingView").classList.toggle("active", isLoading);
+
+    const win = $("agyWindow");
+    const wpLayer = $("agyWpLayer");
+    const scrimLayer = $("agyScrimLayer");
+
+    if (wp && !isLoading) {
+      wpLayer.style.backgroundImage = `url("${wp}")`;
+      wpLayer.style.backgroundPosition = cfg.wallpaperPosition || "right top";
+      wpLayer.style.display = "block";
+    } else {
+      wpLayer.style.display = "none";
+    }
+
+    const sideOp = Number(st.sidebarOpacity ?? 0.64);
+    const cardOp = Number(st.cardOpacity ?? 0.68);
+    const scrimOp = Number(st.scrimOpacity ?? 0.48);
+    const blurPx = Number(st.backdropBlur ?? 0);
+    const radiusPx = Number(st.borderRadius ?? 14);
+    const avSize = Number(st.avatarSize ?? 36);
+    const avRot = Number(st.avatarRotate ?? 18);
+
+    const fontInfo = state.fontPresets[st.fontPreset || "default"] || {};
+
+    win.style.setProperty("--pv-blur", blurPx > 0 ? `blur(${blurPx}px) saturate(1.12)` : "none");
+    win.style.setProperty("--pv-radius", `${radiusPx}px`);
+    win.classList.toggle("theme-light", isLight);
+    win.style.setProperty("--pv-av-size", `${avSize}px`);
+    win.style.setProperty("--pv-av-rot", `${avRot}deg`);
+    win.style.setProperty("--pv-font-body", fontInfo.bodyStack || "inherit");
+    win.style.setProperty("--pv-font-heading", fontInfo.headingStack || "inherit");
+    win.style.setProperty("--pv-font-mono", fontInfo.monoStack || "'JetBrains Mono', monospace");
+
+    if (!isLight) {
+      const dSurf = hexToRgb(d.surfaceBase);
+      const dSide = hexToRgb(d.sidebarBase);
+      const dScrim = hexToRgb(d.scrimBase);
+      const dPri = hexToRgb(d.primary);
+      const dBlue = hexToRgb(d.accentBlue);
+      const dAqua = hexToRgb(d.accentAqua);
+      const dSel = hexToRgb(d.selection);
+      const dText = hexToRgb(d.text);
+
+      win.style.setProperty("--pv-chrome-bg", d.chromeBg);
+      win.style.setProperty("--pv-chrome-fg", d.chromeFg);
+      win.style.setProperty("--pv-text", d.text);
+      win.style.setProperty("--pv-text-muted", d.textMuted);
+      win.style.setProperty("--pv-primary", d.primary);
+      win.style.setProperty("--pv-primary-fg", isLightHex(d.primary) ? "#16161D" : "#F8FAFC");
+      win.style.setProperty("--pv-primary-glow", `rgba(${dPri}, 0.30)`);
+      win.style.setProperty("--pv-accent-green", d.accentGreen);
+      win.style.setProperty("--pv-accent-pink", d.accentPink);
+      win.style.setProperty("--pv-titlebar-bg", `rgba(${dSide}, ${Math.min(0.96, sideOp + 0.1).toFixed(2)})`);
+      win.style.setProperty("--pv-sidebar-bg", `linear-gradient(180deg, rgba(${dSide}, ${Math.min(0.96, sideOp + 0.08).toFixed(2)}) 0%, rgba(${dSide}, ${Math.max(0.12, sideOp - 0.08).toFixed(2)}) 55%, rgba(${dSide}, ${Math.min(0.96, sideOp + 0.08).toFixed(2)}) 100%)`);
+      win.style.setProperty("--pv-sidebar-border", `rgba(${dBlue}, 0.16)`);
+      win.style.setProperty("--pv-pane-bg", `rgba(${dSide}, ${Math.max(0.16, cardOp * 0.62).toFixed(2)})`);
+      win.style.setProperty("--pv-pane-border", `rgba(${dBlue}, 0.16)`);
+      win.style.setProperty("--pv-card-bg", `rgba(${dSurf}, ${cardOp})`);
+      win.style.setProperty("--pv-card-border", `rgba(${dBlue}, 0.16)`);
+      win.style.setProperty("--pv-aqua-border", `rgba(${dAqua}, 0.44)`);
+      win.style.setProperty("--pv-pri-border", `rgba(${dPri}, 0.52)`);
+      win.style.setProperty("--pv-sel-bg", `rgba(${dSel}, 0.72)`);
+      win.style.setProperty("--pv-folder-bg", `rgba(${dSel}, 0.44)`);
+      win.style.setProperty("--pv-cta-bg", `linear-gradient(135deg, rgba(${dSel}, 0.78), rgba(${dSurf}, 0.82))`);
+      win.style.setProperty("--pv-user-bubble-bg", `linear-gradient(135deg, rgba(${dSel}, ${Math.min(0.95, cardOp + 0.04).toFixed(2)}), rgba(${dSurf}, ${cardOp}))`);
+      win.style.setProperty("--pv-composer-rim", `linear-gradient(135deg, rgba(${dAqua}, 0.58) 0%, rgba(${dText}, 0.36) 46%, rgba(${dPri}, 0.56) 100%)`);
+      win.style.setProperty("--pv-composer-bg", `linear-gradient(125deg, rgba(${dSel}, ${Math.min(0.95, cardOp + 0.04).toFixed(2)}) 0%, rgba(${dSurf}, ${cardOp}) 52%, rgba(${dPri}, 0.16) 100%)`);
+      win.style.setProperty("--pv-code-bg", `rgba(${dSide}, ${Math.min(0.95, cardOp + 0.06).toFixed(2)})`);
+      win.style.setProperty("--pv-code-head-bg", `rgba(${dSel}, 0.42)`);
+      win.style.setProperty("--pv-inline-code-bg", `rgba(${dSel}, 0.56)`);
+
+      if (wp) {
+        scrimLayer.style.background = `radial-gradient(48% 46% at 86% 18%, rgba(${dScrim}, ${(scrimOp * 0.28).toFixed(2)}) 0%, rgba(${dScrim}, ${Math.min(0.94, scrimOp * 1.12).toFixed(2)}) 100%), linear-gradient(108deg, rgba(${dScrim}, ${Math.min(0.94, scrimOp * 1.16).toFixed(2)}) 0%, rgba(${dScrim}, ${(scrimOp * 0.82).toFixed(2)}) 56%, rgba(${dScrim}, ${(scrimOp * 0.45).toFixed(2)}) 100%)`;
+      } else {
+        scrimLayer.style.background = `radial-gradient(62% 52% at 82% 16%, rgba(${dSel}, 0.24) 0%, transparent 72%)`;
+      }
+
+      // Syntax code snippet in preview
+      const codeBody = $("pvCodeBody");
+      codeBody.replaceChildren();
+      const lines = [
+        [{ t: "const ", c: d.accentViolet }, { t: "theme", c: d.primary }, { t: " = {", c: d.textMuted }],
+        [{ t: "  preset: ", c: d.accentBlue }, { t: `"${cfg.preset}"`, c: d.accentGreen }, { t: ",", c: d.textMuted }],
+        [{ t: "  blur: ", c: d.accentBlue }, { t: `${blurPx}`, c: d.accentPink }, { t: ", opacity: ", c: d.accentBlue }, { t: `${cardOp}`, c: d.accentPink }],
+        [{ t: "};", c: d.textMuted }],
+      ];
+      for (const ln of lines) {
+        const div = document.createElement("div");
+        for (const seg of ln) {
+          const sp = document.createElement("span");
+          sp.textContent = seg.t;
+          sp.style.color = seg.c;
+          div.appendChild(sp);
+        }
+        codeBody.appendChild(div);
+      }
+    } else {
+      const lSurf = hexToRgb(l.surfaceBase);
+      const lSide = hexToRgb(l.sidebarBase);
+      const lScrim = hexToRgb(l.scrimBase);
+      const lPri = hexToRgb(l.primary);
+      const lPaper0 = hexToRgb(l.paper0);
+
+      win.style.setProperty("--pv-chrome-bg", l.chromeBg);
+      win.style.setProperty("--pv-chrome-fg", l.chromeFg);
+      win.style.setProperty("--pv-text", l.text);
+      win.style.setProperty("--pv-text-muted", l.textMuted);
+      win.style.setProperty("--pv-primary", l.primary);
+      win.style.setProperty("--pv-primary-fg", l.paper3 || "#FFFFFF");
+      win.style.setProperty("--pv-primary-glow", `rgba(${lPri}, 0.24)`);
+      win.style.setProperty("--pv-accent-green", "#4D7C0F");
+      win.style.setProperty("--pv-accent-pink", "#BE123C");
+      win.style.setProperty("--pv-titlebar-bg", `rgba(${lSide}, 0.84)`);
+      win.style.setProperty("--pv-sidebar-bg", `linear-gradient(180deg, rgba(${lSide}, 0.84) 0%, rgba(${lSide}, 0.70) 55%, rgba(${lScrim}, 0.84) 100%)`);
+      win.style.setProperty("--pv-sidebar-border", `rgba(${lPri}, 0.18)`);
+      win.style.setProperty("--pv-pane-bg", `rgba(${lSurf}, 0.65)`);
+      win.style.setProperty("--pv-pane-border", `rgba(${lPri}, 0.16)`);
+      win.style.setProperty("--pv-card-bg", `rgba(${lSurf}, ${Math.min(0.95, cardOp + 0.14).toFixed(2)})`);
+      win.style.setProperty("--pv-card-border", `rgba(${lPri}, 0.16)`);
+      win.style.setProperty("--pv-aqua-border", `rgba(${lPri}, 0.28)`);
+      win.style.setProperty("--pv-pri-border", `rgba(${lPri}, 0.45)`);
+      win.style.setProperty("--pv-sel-bg", `rgba(${lPaper0}, 0.78)`);
+      win.style.setProperty("--pv-folder-bg", `rgba(${lPaper0}, 0.45)`);
+      win.style.setProperty("--pv-cta-bg", `linear-gradient(135deg, rgba(${lPaper0}, 0.7), rgba(${lSurf}, 0.85))`);
+      win.style.setProperty("--pv-user-bubble-bg", `rgba(${lSurf}, 0.88)`);
+      win.style.setProperty("--pv-composer-rim", `linear-gradient(180deg, rgba(255,255,255,0.65), rgba(${lPri}, 0.25))`);
+      win.style.setProperty("--pv-composer-bg", `rgba(${lSurf}, 0.90)`);
+      win.style.setProperty("--pv-code-bg", `rgba(${lSide}, 0.92)`);
+      win.style.setProperty("--pv-code-head-bg", `rgba(${lPaper0}, 0.65)`);
+      win.style.setProperty("--pv-inline-code-bg", `rgba(${lPaper0}, 0.65)`);
+
+      if (wp) {
+        const minA = Math.min(0.92, Math.max(0.2, scrimOp * 0.78)).toFixed(2);
+        const maxA = Math.min(0.96, Math.max(0.45, scrimOp * 1.42)).toFixed(2);
+        scrimLayer.style.background = `radial-gradient(52% 48% at 86% 18%, rgba(${lScrim}, ${minA}) 0%, rgba(${lScrim}, ${maxA}) 100%), linear-gradient(180deg, rgba(${lScrim}, ${minA}) 0%, rgba(${lScrim}, ${maxA}) 100%)`;
+      } else {
+        scrimLayer.style.background = "none";
+      }
+
+      const codeBody = $("pvCodeBody");
+      codeBody.replaceChildren();
+      const pre = document.createElement("div");
+      pre.textContent = `preset: "${cfg.preset}", blur: ${blurPx}px`;
+      pre.style.color = l.primary;
+      codeBody.appendChild(pre);
+    }
+
+    // Preview avatars
+    const pvUa = $("pvUserAvatar");
+    const pvAa = $("pvAgentAvatar");
+    if (ua) {
+      pvUa.style.display = "block";
+      pvUa.style.backgroundImage = `url("${ua}")`;
+    } else {
+      pvUa.style.display = "none";
+    }
+    if (aa) {
+      pvAa.style.display = "block";
+      pvAa.style.backgroundImage = `url("${aa}")`;
+    } else {
+      pvAa.style.display = "none";
+    }
+
+    // Asset thumbnails
+    $("wpThumb").style.backgroundImage = wp ? `url("${wp}")` : "none";
+    $("wpThumb").textContent = wp ? "" : "Trống";
+    $("uaThumb").style.backgroundImage = ua ? `url("${ua}")` : "none";
+    $("uaThumb").textContent = ua ? "" : "Ẩn";
+    $("aaThumb").style.backgroundImage = aa ? `url("${aa}")` : "none";
+    $("aaThumb").textContent = aa ? "" : "Ẩn";
+
+    // Loading preview
+    const ldView = $("agyLoadingView");
+    const ldSel = hexToRgb(d.selection);
+    const ldBlue = hexToRgb(d.accentBlue);
+    ldView.style.background = `radial-gradient(circle at 50% 42%, rgba(${ldSel}, 0.32) 0%, ${d.chromeBg} 68%)`;
+    ldView.style.color = d.chromeFg;
+    $("ldCircle").setAttribute("fill", d.primary);
+    $("ldCircle").setAttribute("fill-opacity", "0.16");
+    $("ldCircle").setAttribute("stroke", d.primary);
+    $("ldCircle").setAttribute("stroke-opacity", "0.55");
+    $("ldLogo").setAttribute("fill", d.chromeFg);
+    $("ldWave2").setAttribute("stroke", d.accentBlue);
+    $("ldWave1").setAttribute("stroke", d.selection);
+    $("ldTitle").textContent = (cfg.loading && cfg.loading.title) || "Antigravity";
+    $("ldTitle").style.color = d.textMuted;
+    $("ldSub").textContent = (cfg.loading && cfg.loading.subtitle) || "Ready for workspace...";
+    $("ldSub").style.color = d.textMuted;
+    $("ldTrack").style.background = `rgba(${ldBlue}, 0.16)`;
+    $("ldFill").style.background = `linear-gradient(90deg, ${d.selection}, ${d.accentBlue}, ${d.primary})`;
+
+    const intVal = typeof st.bgEffectIntensity === "number" ? st.bgEffectIntensity : 0.85;
+    const fxHover = st.bgEffectInteractHover !== false;
+    const fxClick = st.bgEffectInteractClick !== false;
+    const cfxIntVal = typeof st.composerEffectIntensity === "number" ? st.composerEffectIntensity : 0.9;
+    const cfxTyping = st.composerEffectTyping !== false;
+    const cfxCorners = st.composerEffectCorners !== false;
+    $("previewMeta").textContent = `${cfg.preset} · fx ${st.bgEffect || "none"} · cfx ${st.composerEffect || "auto-seasonal"} · blur ${blurPx}px`;
+
+    if (state.previewEffectCtrl) {
+      state.previewEffectCtrl.setConfig({
+        effect: isLoading ? "none" : (st.bgEffect || "none"),
+        hasWallpaper: Boolean(wp),
+        intensity: intVal,
+        interactHover: fxHover,
+        interactClick: fxClick,
+      });
+    }
+    if (window.__agyComposerEffect && typeof window.__agyComposerEffect.setConfig === "function") {
+      window.__agyComposerEffect.setConfig({
+        effect: isLoading ? "none" : (st.composerEffect || "auto-seasonal"),
+        intensity: cfxIntVal,
+        typing: cfxTyping,
+        corners: cfxCorners,
+      });
+    }
+  }
+
+  function renderComposerEffectGrid() {
+    const grid = $("composerEffectGrid");
+    if (!grid) return;
+    grid.replaceChildren();
+    const cur = (state.config.style && state.config.style.composerEffect) || "auto-seasonal";
+    for (const [key, fx] of Object.entries(state.composerEffects || {})) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.dataset.composerFxKey = key;
+      card.className = "preset-card" + (cur === key ? " active" : "");
+
+      const swatches = document.createElement("div");
+      swatches.className = "preset-swatches";
+      if (Array.isArray(fx.colors) && fx.colors.length) {
+        for (const hex of fx.colors) {
+          const dot = document.createElement("span");
+          dot.className = "swatch-dot";
+          dot.style.background = hex;
+          dot.style.boxShadow = `0 0 8px ${hex}`;
+          swatches.appendChild(dot);
+        }
+      } else {
+        const dot = document.createElement("span");
+        dot.className = "swatch-dot";
+        dot.style.background = "rgba(148, 163, 184, 0.35)";
+        swatches.appendChild(dot);
+      }
+
+      const name = document.createElement("div");
+      name.className = "preset-name";
+      name.textContent = (fx.icon ? fx.icon + " " : "") + (fx.label || key);
+
+      const desc = document.createElement("div");
+      desc.className = "preset-desc";
+      desc.textContent = fx.subtitle || "";
+
+      card.append(swatches, name, desc);
+      card.onclick = () => {
+        state.config.style = state.config.style || {};
+        state.config.style.composerEffect = key;
+        renderComposerEffectGrid();
+        renderPreview();
+      };
+      grid.appendChild(card);
+    }
+    const active = (state.composerEffects || {})[cur];
+    if ($("activeComposerEffectLabel")) {
+      $("activeComposerEffectLabel").textContent = active ? active.label : cur;
+    }
+  }
+
+  function renderBgEffectGrid() {
+    const grid = $("bgEffectGrid");
+    if (!grid) return;
+    grid.replaceChildren();
+    const cur = (state.config.style && state.config.style.bgEffect) || "none";
+    for (const [key, fx] of Object.entries(state.bgEffects)) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "preset-card" + (cur === key ? " active" : "");
+
+      const swatches = document.createElement("div");
+      swatches.className = "preset-swatches";
+      if (Array.isArray(fx.colors) && fx.colors.length) {
+        for (const hex of fx.colors) {
+          const dot = document.createElement("span");
+          dot.className = "swatch-dot";
+          dot.style.background = hex;
+          dot.style.boxShadow = `0 0 8px ${hex}`;
+          swatches.appendChild(dot);
+        }
+      } else {
+        const dot = document.createElement("span");
+        dot.className = "swatch-dot";
+        dot.style.background = "rgba(148, 163, 184, 0.35)";
+        swatches.appendChild(dot);
+      }
+
+      const name = document.createElement("div");
+      name.className = "preset-name";
+      name.textContent = fx.label || key;
+
+      const desc = document.createElement("div");
+      desc.className = "preset-desc";
+      desc.textContent = fx.subtitle || "";
+
+      card.append(swatches, name, desc);
+      card.onclick = () => {
+        state.config.style = state.config.style || {};
+        state.config.style.bgEffect = key;
+        renderBgEffectGrid();
+        renderPreview();
+      };
+      grid.appendChild(card);
+    }
+    const active = state.bgEffects[cur];
+    if ($("activeEffectLabel")) {
+      $("activeEffectLabel").textContent = active ? active.label : cur;
+    }
+  }
+
+  function renderPresetGrid() {
+    const grid = $("presetGrid");
+    grid.replaceChildren();
+    for (const [key, p] of Object.entries(state.presets)) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "preset-card" + (state.config.preset === key ? " active" : "");
+
+      const swatches = document.createElement("div");
+      swatches.className = "preset-swatches";
+      const swList = Array.isArray(p.swatches) && p.swatches.length
+        ? p.swatches
+        : [p.dark.chromeBg, p.dark.surfaceBase, p.dark.primary, p.dark.accentBlue, p.dark.accentAqua];
+      for (const hex of swList) {
+        const dot = document.createElement("span");
+        dot.className = "swatch-dot";
+        dot.style.background = hex;
+        swatches.appendChild(dot);
+      }
+
+      const name = document.createElement("div");
+      name.className = "preset-name";
+      name.textContent = p.label || key;
+
+      const desc = document.createElement("div");
+      desc.className = "preset-desc";
+      desc.textContent = p.description || "";
+
+      card.append(swatches, name, desc);
+      card.onclick = () => {
+        const curSt = state.config.style || {};
+        const keepFx = curSt.bgEffect || "none";
+        const keepIntensity = typeof curSt.bgEffectIntensity === "number" ? curSt.bgEffectIntensity : 0.85;
+        const keepHover = curSt.bgEffectInteractHover !== false;
+        const keepClick = curSt.bgEffectInteractClick !== false;
+        const keepCfx = curSt.composerEffect || "auto-seasonal";
+        const keepCfxIntensity = typeof curSt.composerEffectIntensity === "number" ? curSt.composerEffectIntensity : 0.9;
+        const keepCfxTyping = curSt.composerEffectTyping !== false;
+        const keepCfxCorners = curSt.composerEffectCorners !== false;
+        const keepQuota = curSt.showGeminiQuota !== false;
+        const keepCtx = curSt.showContextWindow !== false;
+        state.config.preset = key;
+        state.config.dark = Object.assign({}, state.config.dark, p.dark);
+        state.config.light = Object.assign({}, state.config.light, p.light);
+        state.config.agentAvatar = Object.assign({}, state.config.agentAvatar, {
+          bgStops: p.agentAvatar.bgStops,
+          iconStops: p.agentAvatar.iconStops,
+        });
+        if (p.recommendedStyle) {
+          state.config.style = Object.assign({}, state.config.style, p.recommendedStyle, {
+            bgEffect: keepFx,
+            bgEffectIntensity: keepIntensity,
+            bgEffectInteractHover: keepHover,
+            bgEffectInteractClick: keepClick,
+            composerEffect: keepCfx,
+            composerEffectIntensity: keepCfxIntensity,
+            composerEffectTyping: keepCfxTyping,
+            composerEffectCorners: keepCfxCorners,
+            showGeminiQuota: keepQuota,
+            showContextWindow: keepCtx,
+          });
+        }
+        syncInputsFromConfig();
+        renderPresetGrid();
+        renderColorPickers();
+        renderPreview();
+      };
+      grid.appendChild(card);
+    }
+    const active = state.presets[state.config.preset];
+    $("activePresetLabel").textContent = active ? active.label : state.config.preset;
+  }
+
+  function renderColorPickers() {
+    const buildGrid = (elId, targetObj, labels) => {
+      const box = $(elId);
+      box.replaceChildren();
+      for (const [key, label] of labels) {
+        const item = document.createElement("div");
+        item.className = "color-item";
+
+        const picker = document.createElement("input");
+        picker.type = "color";
+        picker.value = /^#[0-9a-f]{6}$/i.test(targetObj[key] || "") ? targetObj[key] : "#000000";
+
+        const meta = document.createElement("div");
+        meta.className = "color-meta";
+        const nm = document.createElement("div");
+        nm.className = "color-name";
+        nm.textContent = label;
+        const hx = document.createElement("div");
+        hx.className = "color-hex";
+        hx.textContent = (targetObj[key] || "").toUpperCase();
+        meta.append(nm, hx);
+
+        picker.oninput = () => {
+          targetObj[key] = picker.value.toUpperCase();
+          hx.textContent = targetObj[key];
+          renderPreview();
+        };
+
+        item.append(picker, meta);
+        box.appendChild(item);
+      }
+    };
+    buildGrid("darkColorGrid", state.config.dark, DARK_COLOR_LABELS);
+    buildGrid("lightColorGrid", state.config.light, LIGHT_COLOR_LABELS);
+  }
+
+  function renderRemielleStrip() {
+    const list = state.remielleAssets || [];
+    if (!list.length) return;
+    $("remielleSection").style.display = "flex";
+    const grid = $("remielleGrid");
+    grid.replaceChildren();
+    for (const item of list) {
+      const card = document.createElement("div");
+      card.className = "gif-card";
+
+      const img = document.createElement("img");
+      img.src = item.url;
+      img.alt = item.label;
+
+      const nm = document.createElement("div");
+      nm.className = "gif-card-name";
+      nm.textContent = `${item.label} (${item.sizeKB}KB)`;
+
+      const btns = document.createElement("div");
+      btns.className = "gif-card-btns";
+
+      const bAgent = document.createElement("button");
+      bAgent.type = "button";
+      bAgent.textContent = "→ AI";
+      bAgent.onclick = () => {
+        state.pendingAssets.agentAvatarAction = "remielle";
+        state.pendingAssets.remielleAgentFile = item.name;
+        $("aaStatusText").textContent = `Remielle: ${item.name}`;
+        renderPreview();
+      };
+
+      const bUser = document.createElement("button");
+      bUser.type = "button";
+      bUser.textContent = "→ Bạn";
+      bUser.onclick = () => {
+        state.pendingAssets.userAvatarAction = "remielle";
+        state.pendingAssets.remielleUserFile = item.name;
+        $("uaStatusText").textContent = `Remielle: ${item.name}`;
+        renderPreview();
+      };
+
+      btns.append(bAgent, bUser);
+      card.append(img, nm, btns);
+      grid.appendChild(card);
+    }
+  }
+
+  function syncInputsFromConfig() {
+    const st = state.config.style || {};
+    const bindVal = (key, suffix = "") => {
+      const inp = $("sl-" + key);
+      const lbl = $("val-" + key);
+      if (inp) inp.value = st[key];
+      if (lbl) lbl.textContent = st[key] + suffix;
+    };
+    bindVal("backdropBlur", "px");
+    bindVal("sidebarOpacity", "");
+    bindVal("cardOpacity", "");
+    bindVal("scrimOpacity", "");
+    bindVal("borderRadius", "px");
+    bindVal("avatarSize", "px");
+    bindVal("avatarRotate", "°");
+
+    const intVal = typeof st.bgEffectIntensity === "number" ? st.bgEffectIntensity : 0.85;
+    if ($("sl-bgEffectIntensity")) $("sl-bgEffectIntensity").value = intVal;
+    if ($("val-bgEffectIntensity")) $("val-bgEffectIntensity").textContent = Math.round(intVal * 100) + "%";
+    if ($("chk-bgEffectInteractHover")) $("chk-bgEffectInteractHover").checked = st.bgEffectInteractHover !== false;
+    if ($("chk-bgEffectInteractClick")) $("chk-bgEffectInteractClick").checked = st.bgEffectInteractClick !== false;
+
+    const cfxIntVal = typeof st.composerEffectIntensity === "number" ? st.composerEffectIntensity : 0.9;
+    if ($("sl-composerEffectIntensity")) $("sl-composerEffectIntensity").value = cfxIntVal;
+    if ($("val-composerEffectIntensity")) $("val-composerEffectIntensity").textContent = Math.round(cfxIntVal * 100) + "%";
+    if ($("chk-composerEffectTyping")) $("chk-composerEffectTyping").checked = st.composerEffectTyping !== false;
+    if ($("chk-composerEffectCorners")) $("chk-composerEffectCorners").checked = st.composerEffectCorners !== false;
+    if ($("chk-showGeminiQuota")) $("chk-showGeminiQuota").checked = st.showGeminiQuota !== false;
+    if ($("chk-showContextWindow")) $("chk-showContextWindow").checked = st.showContextWindow !== false;
+
+    $("sel-fontPreset").value = st.fontPreset || "default";
+    $("sel-wallpaperPosition").value = state.config.wallpaperPosition || "right top";
+    $("inp-loadingTitle").value = (state.config.loading && state.config.loading.title) || "";
+    $("inp-loadingSub").value = (state.config.loading && state.config.loading.subtitle) || "";
+  }
+
+  function wireSlidersAndInputs() {
+    const sliderDefs = [
+      ["backdropBlur", "px"],
+      ["sidebarOpacity", ""],
+      ["cardOpacity", ""],
+      ["scrimOpacity", ""],
+      ["borderRadius", "px"],
+      ["avatarSize", "px"],
+      ["avatarRotate", "°"],
+    ];
+    for (const [key, suffix] of sliderDefs) {
+      $("sl-" + key).oninput = (e) => {
+        state.config.style[key] = Number(e.target.value);
+        $("val-" + key).textContent = e.target.value + suffix;
+        renderPreview();
+      };
+    }
+
+    if ($("sl-bgEffectIntensity")) {
+      $("sl-bgEffectIntensity").oninput = (e) => {
+        state.config.style = state.config.style || {};
+        state.config.style.bgEffectIntensity = Number(e.target.value);
+        $("val-bgEffectIntensity").textContent = Math.round(Number(e.target.value) * 100) + "%";
+        renderPreview();
+      };
+    }
+    if ($("chk-bgEffectInteractHover")) {
+      $("chk-bgEffectInteractHover").onchange = (e) => {
+        state.config.style = state.config.style || {};
+        state.config.style.bgEffectInteractHover = e.target.checked;
+        renderPreview();
+      };
+    }
+    if ($("chk-bgEffectInteractClick")) {
+      $("chk-bgEffectInteractClick").onchange = (e) => {
+        state.config.style = state.config.style || {};
+        state.config.style.bgEffectInteractClick = e.target.checked;
+        renderPreview();
+      };
+    }
+
+    if ($("sl-composerEffectIntensity")) {
+      $("sl-composerEffectIntensity").oninput = (e) => {
+        state.config.style = state.config.style || {};
+        state.config.style.composerEffectIntensity = Number(e.target.value);
+        $("val-composerEffectIntensity").textContent = Math.round(Number(e.target.value) * 100) + "%";
+        renderPreview();
+      };
+    }
+    if ($("chk-composerEffectTyping")) {
+      $("chk-composerEffectTyping").onchange = (e) => {
+        state.config.style = state.config.style || {};
+        state.config.style.composerEffectTyping = e.target.checked;
+        renderPreview();
+      };
+    }
+    if ($("chk-composerEffectCorners")) {
+      $("chk-composerEffectCorners").onchange = (e) => {
+        state.config.style = state.config.style || {};
+        state.config.style.composerEffectCorners = e.target.checked;
+        renderPreview();
+      };
+    }
+    if ($("chk-showGeminiQuota")) {
+      $("chk-showGeminiQuota").onchange = (e) => {
+        state.config.style = state.config.style || {};
+        state.config.style.showGeminiQuota = e.target.checked;
+        renderPreview();
+      };
+    }
+    if ($("chk-showContextWindow")) {
+      $("chk-showContextWindow").onchange = (e) => {
+        state.config.style = state.config.style || {};
+        state.config.style.showContextWindow = e.target.checked;
+        renderPreview();
+      };
+    }
+    if ($("btn-testComposerBurst")) {
+      $("btn-testComposerBurst").onclick = () => {
+        window.__agyComposerEffect?.triggerDemoBurst?.();
+      };
+    }
+    if ($("pvSendBtn")) {
+      $("pvSendBtn").onclick = () => {
+        if ($("pvComposerInput")) $("pvComposerInput").value = "";
+        window.__agyComposerEffect?.triggerDemoBurst?.();
+      };
+    }
+
+    $("sel-fontPreset").onchange = (e) => {
+      state.config.style.fontPreset = e.target.value;
+      renderPreview();
+    };
+    $("sel-wallpaperPosition").onchange = (e) => {
+      state.config.wallpaperPosition = e.target.value;
+      renderPreview();
+    };
+    $("inp-loadingTitle").oninput = (e) => {
+      state.config.loading = state.config.loading || {};
+      state.config.loading.title = e.target.value;
+      renderPreview();
+    };
+    $("inp-loadingSub").oninput = (e) => {
+      state.config.loading = state.config.loading || {};
+      state.config.loading.subtitle = e.target.value;
+      renderPreview();
+    };
+  }
+
+  function setupDropzone(dropzoneId, fileInputId, onFileRead) {
+    const dz = $(dropzoneId);
+    const inp = $(fileInputId);
+
+    const normalizeDroppedDataUrl = (rawUrl, fileName) => {
+      if (typeof rawUrl !== "string") return rawUrl;
+      if (/^data:application\/octet-stream;base64,/i.test(rawUrl)) {
+        const extMatch = String(fileName || "").toLowerCase().match(/\.([a-z0-9]+)$/);
+        const mimeByExt = {
+          apng: "image/png",
+          png: "image/png",
+          avif: "image/avif",
+          webp: "image/webp",
+          gif: "image/gif",
+          jpg: "image/jpeg",
+          jpeg: "image/jpeg",
+          bmp: "image/bmp",
+          svg: "image/svg+xml",
+        };
+        const fixed = mimeByExt[extMatch ? extMatch[1] : ""];
+        if (fixed) return rawUrl.replace(/^data:application\/octet-stream;base64,/i, `data:${fixed};base64,`);
+      }
+      return rawUrl;
+    };
+
+    const handleFile = (file) => {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => onFileRead(normalizeDroppedDataUrl(reader.result, file.name), file.name);
+      reader.readAsDataURL(file);
+    };
+
+    dz.onclick = () => inp.click();
+    inp.onchange = () => {
+      if (inp.files && inp.files[0]) handleFile(inp.files[0]);
+      inp.value = "";
+    };
+    dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("dragover"); };
+    dz.ondragleave = () => dz.classList.remove("dragover");
+    dz.ondrop = (e) => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    };
+  }
+
+  async function pickNativeFile(title, onResult) {
+    try {
+      const res = await fetch("/api/pick-file", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title }),
+      });
+      const data = await res.json();
+      if (data.ok && !data.cancelled && data.dataUrl) {
+        onResult(data.dataUrl, data.fileName, Boolean(data.isAnimated));
+      } else if (!data.ok) {
+        showToast("Lỗi chọn file: " + (data.error || "unknown"), "err");
+      }
+    } catch (err) {
+      showToast("Không thể mở hộp thoại Windows: " + err.message, "err");
+    }
+  }
+
+  async function applyChanges() {
+    const btn = $("applyBtn");
+    btn.disabled = true;
+    btn.textContent = "⏳ Đang áp dụng...";
+    try {
+      const res = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          config: state.config,
+          ...state.pendingAssets,
+          reload: true,
+        }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Apply failed");
+
+      state.config = data.config;
+      state.antigravity = {
+        installed: data.installed,
+        patched: data.patched,
+        cdpActive: data.cdpActive,
+      };
+      state.pendingAssets = {
+        wallpaperAction: "keep",
+        wallpaperDataUrl: null,
+        userAvatarAction: "keep",
+        userAvatarDataUrl: null,
+        remielleUserFile: null,
+        agentAvatarAction: "keep",
+        agentAvatarDataUrl: null,
+        remielleAgentFile: null,
+      };
+      await refreshAssets();
+      updateStatusUI();
+      renderPresetGrid();
+      renderPreview();
+
+      if (data.reloaded) {
+        showToast(`✅ Đã lưu & Hot-Reload Antigravity (${data.braces} ngoặc, ${(data.cssBytes / 1024).toFixed(0)} KB)!`, "ok");
+      } else if (data.synced) {
+        showToast("✅ Đã lưu & đồng bộ CSS! Nhấn Ctrl+R trong Antigravity để cập nhật.", "ok");
+      } else {
+        showToast("✅ Đã lưu lumina.css & loading.html!", "ok");
+      }
+    } catch (err) {
+      showToast("❌ Lỗi: " + err.message, "err");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "💾 Lưu & Hot-Reload (0.1s)";
+    }
+  }
+
+  async function refreshAssets() {
+    try {
+      const assetsRes = await fetch("/api/assets");
+      state.embeddedAssets = await assetsRes.json();
+      const anim = (state.embeddedAssets && state.embeddedAssets.animated) || {};
+      if (state.pendingAssets.wallpaperAction === "keep") {
+        $("wpStatusText").textContent = anim.wallpaper ? "🎞️ Ảnh động đang dùng hiện tại" : "Đang dùng ảnh nhúng hiện tại";
+      }
+      if (state.pendingAssets.agentAvatarAction === "keep") {
+        $("aaStatusText").textContent = anim.agentAvatar ? "🎞️ Ảnh động đang dùng hiện tại" : "Đang dùng ảnh hiện tại";
+      }
+      if (state.pendingAssets.userAvatarAction === "keep") {
+        $("uaStatusText").textContent = anim.userAvatar ? "🎞️ Ảnh động đang dùng hiện tại" : "Đang dùng ảnh hiện tại";
+      }
+    } catch {}
+  }
+
+  async function init() {
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("tab-" + btn.dataset.tab).classList.add("active");
+      };
+    });
+
+    // Preview mode segmented control
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.previewMode = btn.dataset.mode;
+        renderPreview();
+      };
+    });
+
+    const res = await fetch("/api/state");
+    const data = await res.json();
+    state.config = data.config;
+    state.presets = data.presets;
+    state.fontPresets = data.fontPresets;
+    state.bgEffects = data.bgEffects || {};
+    state.composerEffects = data.composerEffects || {};
+    state.antigravity = data.antigravity;
+    state.remielleAssets = data.remielleAssets || [];
+
+    if (window.__agyBgEffect && typeof window.__agyBgEffect.createInstance === "function") {
+      state.previewEffectCtrl = window.__agyBgEffect.createInstance($("agyWindow"), { zIndex: 2 });
+    }
+
+    const fontSel = $("sel-fontPreset");
+    for (const [k, v] of Object.entries(state.fontPresets)) {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = v.label || k;
+      fontSel.appendChild(opt);
+    }
+
+    await refreshAssets();
+    updateStatusUI();
+    syncInputsFromConfig();
+    wireSlidersAndInputs();
+    renderBgEffectGrid();
+    renderComposerEffectGrid();
+    renderPresetGrid();
+    renderColorPickers();
+    renderRemielleStrip();
+    renderPreview();
+
+    const formatPickedStatus = (name, dataUrl, isAnimHint) => {
+      const isAnim = Boolean(
+        isAnimHint ||
+        /\.(gif|apng)$/i.test(String(name || "")) ||
+        /^data:image\/(gif|apng)/i.test(String(dataUrl || ""))
+      );
+      return (isAnim ? "🎞️ Ảnh động đã chọn: " : "Đã chọn: ") + name;
+    };
+
+    // Asset dropzones & buttons
+    setupDropzone("wpDropzone", "wpFileInput", (dataUrl, name) => {
+      state.pendingAssets.wallpaperAction = "upload";
+      state.pendingAssets.wallpaperDataUrl = dataUrl;
+      $("wpStatusText").textContent = formatPickedStatus(name, dataUrl, false);
+      renderPreview();
+    });
+    setupDropzone("aaDropzone", "aaFileInput", (dataUrl, name) => {
+      state.pendingAssets.agentAvatarAction = "upload";
+      state.pendingAssets.agentAvatarDataUrl = dataUrl;
+      $("aaStatusText").textContent = formatPickedStatus(name, dataUrl, false);
+      renderPreview();
+    });
+    setupDropzone("uaDropzone", "uaFileInput", (dataUrl, name) => {
+      state.pendingAssets.userAvatarAction = "upload";
+      state.pendingAssets.userAvatarDataUrl = dataUrl;
+      $("uaStatusText").textContent = formatPickedStatus(name, dataUrl, false);
+      renderPreview();
+    });
+
+    $("wpBrowseNativeBtn").onclick = () => pickNativeFile("Chọn Hình Nền Mới", (url, name, isAnimated) => {
+      state.pendingAssets.wallpaperAction = "upload";
+      state.pendingAssets.wallpaperDataUrl = url;
+      $("wpStatusText").textContent = formatPickedStatus(name, url, isAnimated);
+      renderPreview();
+    });
+    $("wpDefaultBtn").onclick = () => {
+      state.pendingAssets.wallpaperAction = "default";
+      state.pendingAssets.wallpaperDataUrl = null;
+      $("wpStatusText").textContent = "Đã chọn hình nền mặc định";
+      renderPreview();
+    };
+    $("wpNoneBtn").onclick = () => {
+      state.pendingAssets.wallpaperAction = "none";
+      state.pendingAssets.wallpaperDataUrl = null;
+      $("wpStatusText").textContent = "Đã tắt hình nền (dùng nền màu trơn)";
+      renderPreview();
+    };
+
+    $("aaBrowseBtn").onclick = () => $("aaFileInput").click();
+    $("aaStarBtn").onclick = () => {
+      state.pendingAssets.agentAvatarAction = "svg_star";
+      $("aaStatusText").textContent = "Icon Sao Vector theo màu Preset";
+      renderPreview();
+    };
+    $("aaDefaultBtn").onclick = () => {
+      state.pendingAssets.agentAvatarAction = "default";
+      $("aaStatusText").textContent = "Đã chọn Avatar Agent mặc định";
+      renderPreview();
+    };
+    $("aaNoneBtn").onclick = () => {
+      state.pendingAssets.agentAvatarAction = "none";
+      $("aaStatusText").textContent = "Đã ẩn Avatar Agent";
+      renderPreview();
+    };
+
+    $("uaBrowseBtn").onclick = () => $("uaFileInput").click();
+    $("uaDefaultBtn").onclick = () => {
+      state.pendingAssets.userAvatarAction = "default";
+      $("uaStatusText").textContent = "Đã chọn Avatar User mặc định";
+      renderPreview();
+    };
+    $("uaNoneBtn").onclick = () => {
+      state.pendingAssets.userAvatarAction = "none";
+      $("uaStatusText").textContent = "Đã ẩn Avatar User";
+      renderPreview();
+    };
+
+    // Export / Import JSON
+    $("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(state.config, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `antigravity-theme-${state.config.preset || "custom"}.json`;
+      a.click();
+    };
+    $("importJsonBtn").onclick = () => $("importJsonInput").click();
+    $("importJsonInput").onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          state.config = Object.assign({}, state.config, parsed);
+          syncInputsFromConfig();
+          renderBgEffectGrid();
+          renderComposerEffectGrid();
+          renderPresetGrid();
+          renderColorPickers();
+          renderPreview();
+          showToast("Đã nạp cấu hình JSON! Nhấn Lưu để áp dụng.", "ok");
+        } catch (err) {
+          showToast("File JSON không hợp lệ: " + err.message, "err");
+        }
+      };
+      r.readAsText(f);
+    };
+
+    // Apply & Reload
+    $("applyBtn").onclick = applyChanges;
+    $("reloadBtn").onclick = async () => {
+      const res = await fetch("/api/reload", { method: "POST" });
+      const data = await res.json();
+      if (data.reloaded) showToast("✅ Đã reload Antigravity qua CDP!", "ok");
+      else showToast("✅ Đã đồng bộ files. Nhấn Ctrl+R trong Antigravity để tải lại.", "ok");
+    };
+
+    // Patch Modal
+    const modal = $("patchModal");
+    $("installCmdBox").textContent = '.\\install.ps1 -KillRunning';
+    $("patchPill").onclick = () => {
+      if (!state.antigravity.patched) modal.classList.add("open");
+    };
+    $("closeModalBtn").onclick = () => modal.classList.remove("open");
+    $("copyCmdBtn").onclick = () => {
+      navigator.clipboard.writeText('.\\install.ps1 -KillRunning');
+      showToast("📋 Đã copy lệnh cài đặt!", "ok");
+    };
+  }
+
+  init().catch((err) => showToast("Lỗi khởi tạo Studio: " + err.message, "err"));
+})();
+</script>
+</body>
+</html>

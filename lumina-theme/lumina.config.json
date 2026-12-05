@@ -1,0 +1,77 @@
+{
+  "preset": "sakura-dusk",
+  "wallpaper": "KEEP_EMBEDDED",
+  "wallpaperPosition": "right top",
+  "userAvatar": "KEEP_EMBEDDED",
+  "agentAvatar": {
+    "image": "KEEP_EMBEDDED",
+    "bgStops": [
+      "#FCECF2",
+      "#F7D9E4",
+      "#ECC3D3"
+    ],
+    "iconStops": [
+      "#957FB8",
+      "#7E5A88",
+      "#4A2E56"
+    ]
+  },
+  "style": {
+    "sidebarOpacity": 0.64,
+    "cardOpacity": 0.68,
+    "scrimOpacity": 0.48,
+    "backdropBlur": 0,
+    "borderRadius": 14,
+    "avatarSize": 36,
+    "avatarRotate": 18,
+    "fontPreset": "default",
+    "bgEffect": "water-surface",
+    "bgEffectIntensity": 0.4,
+    "bgEffectInteractHover": true,
+    "bgEffectInteractClick": true,
+    "composerEffect": "summer-tide",
+    "composerEffectIntensity": 0.9,
+    "composerEffectTyping": true,
+    "composerEffectCorners": true,
+    "showGeminiQuota": true,
+    "showContextWindow": true
+  },
+  "dark": {
+    "chromeBg": "#171421",
+    "chromeFg": "#F1E8EE",
+    "primary": "#E6A9BD",
+    "accentBlue": "#A3B8EF",
+    "accentAqua": "#9CD5C9",
+    "accentGreen": "#A7C986",
+    "accentPink": "#D27E99",
+    "accentViolet": "#B69EE0",
+    "accentOrange": "#F3AE82",
+    "text": "#F1E8EE",
+    "textMuted": "#D4C3CF",
+    "textSubtle": "#8E7E8B",
+    "surfaceBase": "#1B1626",
+    "sidebarBase": "#14101D",
+    "overlayBase": "#1D1729",
+    "scrimBase": "#120E1A",
+    "selection": "#47325C"
+  },
+  "light": {
+    "chromeBg": "#F3E4EA",
+    "chromeFg": "#3E3442",
+    "primary": "#7D486D",
+    "text": "#3E3442",
+    "textMuted": "#6F5F6D",
+    "paper0": "#E4CED7",
+    "paper1": "#ECD9E1",
+    "paper2": "#F3E4EA",
+    "paper3": "#FAF0F4",
+    "surfaceBase": "#FCF5F8",
+    "sidebarBase": "#F4E7EC",
+    "overlayBase": "#FAF0F4",
+    "scrimBase": "#FAF0F4"
+  },
+  "loading": {
+    "title": "Antigravity",
+    "subtitle": "Ready for New World..."
+  }
+}

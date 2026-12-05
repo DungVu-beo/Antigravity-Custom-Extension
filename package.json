@@ -1,0 +1,20 @@
+{
+  "name": "agy-cua-dung",
+  "version": "2.2.0",
+  "description": "agy cua Dung — Custom Theme & Visual Studio for Google Antigravity 2.x (14 Presets, Animated Images GIF/WebP/APNG/AVIF, WebGL2 Effects, 6 Seasonal Composer Effects, Gemini Quota & Context Window Pill, CDP Hot-Reload)",
+  "scripts": {
+    "apply": "node scripts/apply_lumina_config.js",
+    "studio": "node scripts/studio_server.js --open"
+  },
+  "keywords": [
+    "agy-cua-dung",
+    "antigravity",
+    "theme",
+    "animated-wallpaper",
+    "electron"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@electron/asar": "^4.3.0"
+  }
+}

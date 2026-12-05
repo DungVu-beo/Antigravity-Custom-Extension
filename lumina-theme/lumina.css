@@ -1,0 +1,1478 @@
+/* ============================================================================
+   LUMINA THEME — Custom Theme for Antigravity 2.x
+   Sharp unblurred wallpaper with balanced dark scrim & high-contrast cards
+   ============================================================================ */
+
+:root {
+  /* Kanagawa Wave (Dark) */
+  --kw-sumiInk0: #16161D;
+  --kw-sumiInk1: #1F1F28;
+  --kw-sumiInk2: #2A2A37;
+  --kw-sumiInk3: #363646;
+  --kw-sumiInk4: #54546D;
+  --kw-fujiWhite: #F1E8EE;
+  --kw-oldWhite: #D4C3CF;
+  --kw-fujiGray: #8E7E8B;
+  --kw-waveBlue1: #223249;
+  --kw-waveBlue2: #47325C;
+  --kw-crystalBlue: #A3B8EF;
+  --kw-carpYellow: #E6A9BD;
+  --kw-waveAqua: #9CD5C9;
+  --kw-springGreen: #A7C986;
+  --kw-sakuraPink: #D27E99;
+  --kw-oniViolet: #B69EE0;
+  --kw-surimiOrange: #F3AE82;
+
+  /* Kanagawa Lotus (Light) */
+  --kl-white0: #E4CED7;
+  --kl-white1: #ECD9E1;
+  --kl-white2: #F3E4EA;
+  --kl-white3: #FAF0F4;
+  --kl-ink1: #3E3442;
+  --kl-ink2: #7D486D;
+  --kl-gray2: #6F5F6D;
+
+  /* Native Windows caption buttons — zero duplicate buttons */
+  --px-native-caption: on;
+  --px-chrome-dark-bg: #171421;
+  --px-chrome-dark-fg: #F1E8EE;
+  --px-chrome-light-bg: #F3E4EA;
+  --px-chrome-light-fg: #3E3442;
+  --px-cursor: off;
+  --px-send-pulse: off;
+  --px-glass: off;
+}
+
+/* ---- Dark Mode Tokens ---- */
+body:not(.theme-light),
+body[data-agy-theme]:not(.theme-light),
+body[data-agy-theme]:not(.theme-light) .agy-inset-shell {
+  --background: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --home-glow: transparent !important;
+  --foreground: var(--kw-fujiWhite) !important;
+  --content: transparent !important;
+  --primary: var(--kw-carpYellow) !important;
+  --primary-foreground: var(--kw-sumiInk0) !important;
+  --secondary: rgba(24, 30, 42, 0.78) !important;
+  --secondary-foreground: var(--kw-fujiWhite) !important;
+  --muted: rgba(24, 30, 42, 0.68) !important;
+  --muted-foreground: var(--kw-oldWhite) !important;
+  --placeholder: var(--kw-fujiGray) !important;
+  --sidebar: rgba(14, 18, 26, 0.64) !important;
+  --sidebar-secondary: rgba(34, 58, 78, 0.72) !important;
+  --sidebar-muted: rgba(36, 44, 58, 0.62) !important;
+  --card: rgba(17, 22, 31, 0.68) !important;
+  --card-border: rgba(126, 156, 216, 0.16) !important;
+  --card-edge: rgba(122, 168, 159, 0.14) !important;
+  --border: rgba(126, 156, 216, 0.12) !important;
+  --glass: rgba(17, 22, 31, 0.80) !important;
+  --glass-border: rgba(122, 168, 159, 0.28) !important;
+  --onyx-frame: rgba(15, 20, 29, 0.84) !important;
+  --onyx-well: rgba(20, 28, 40, 0.72) !important;
+  --onyx-raised: rgba(17, 22, 31, 0.90) !important;
+  --onyx-selected: rgba(45, 79, 103, 0.82) !important;
+  --onyx-key: rgba(34, 50, 73, 0.85) !important;
+
+  --vscode-foreground: var(--kw-fujiWhite) !important;
+  --vscode-editor-background: transparent !important;
+  --vscode-editor-foreground: var(--kw-fujiWhite) !important;
+  --vscode-sideBar-background: rgba(14, 18, 26, 0.78) !important;
+  --vscode-sideBar-foreground: var(--kw-oldWhite) !important;
+  --vscode-titleBar-activeBackground: rgba(14, 18, 26, 0.78) !important;
+  --vscode-titleBar-activeForeground: var(--kw-fujiWhite) !important;
+  --vscode-activityBar-background: rgba(14, 18, 26, 0.78) !important;
+  --vscode-activityBar-foreground: var(--kw-carpYellow) !important;
+  --vscode-input-background: rgba(18, 23, 33, 0.88) !important;
+  --vscode-input-foreground: var(--kw-fujiWhite) !important;
+  --vscode-input-border: rgba(126, 156, 216, 0.28) !important;
+  --vscode-focusBorder: var(--kw-crystalBlue) !important;
+  --vscode-list-activeSelectionBackground: var(--kw-waveBlue2) !important;
+  --vscode-list-activeSelectionForeground: var(--kw-fujiWhite) !important;
+  --vscode-textLink-foreground: var(--kw-waveAqua) !important;
+  --vscode-diffEditor-insertedLineBackground: rgba(152, 187, 108, 0.10) !important;
+  --vscode-diffEditor-removedLineBackground: rgba(228, 104, 118, 0.12) !important;
+  --vscode-diffEditor-insertedTextBackground: rgba(152, 187, 108, 0.18) !important;
+  --vscode-diffEditor-removedTextBackground: rgba(228, 104, 118, 0.20) !important;
+  --editor-diff-inserted-line-background: rgba(152, 187, 108, 0.10) !important;
+  --editor-diff-removed-line-background: rgba(228, 104, 118, 0.12) !important;
+
+  /* Kanagawa Wave Prism Syntax Tokens (jetbox.css) */
+  --syntax-default-fg: #DCD7BA !important;
+  --syntax-comment: #727169 !important;
+  --syntax-punctuation: #9CABCA !important;
+  --syntax-property: var(--kw-crystalBlue) !important;
+  --syntax-deleted: #E46876 !important;
+  --syntax-inserted: var(--kw-springGreen) !important;
+  --syntax-tag: var(--kw-carpYellow) !important;
+  --syntax-constant: var(--kw-surimiOrange) !important;
+  --syntax-number: var(--kw-sakuraPink) !important;
+  --syntax-string: var(--kw-springGreen) !important;
+  --syntax-attr-name: var(--kw-carpYellow) !important;
+  --syntax-builtin: #7FB4CA !important;
+  --syntax-operator: #C0A36E !important;
+  --syntax-variable: var(--kw-carpYellow) !important;
+  --syntax-attr-value: var(--kw-springGreen) !important;
+  --syntax-keyword: var(--kw-oniViolet) !important;
+  --syntax-function: var(--kw-crystalBlue) !important;
+  --syntax-class-name: var(--kw-waveAqua) !important;
+  --syntax-regex: #C0A36E !important;
+}
+
+/* ---- Light Mode Tokens ---- */
+body.theme-light,
+body.theme-light[data-agy-theme],
+body.theme-light[data-agy-theme] .agy-inset-shell {
+  --background: transparent !important;
+  --shell: transparent !important;
+  --shell-canvas: transparent !important;
+  --home-glow: transparent !important;
+  --foreground: var(--kl-ink1) !important;
+  --content: transparent !important;
+  --primary: var(--kl-ink2) !important;
+  --primary-foreground: var(--kl-white3) !important;
+  --secondary: rgba(242, 236, 188, 0.80) !important;
+  --secondary-foreground: var(--kl-ink1) !important;
+  --muted: rgba(229, 221, 176, 0.72) !important;
+  --muted-foreground: var(--kl-gray2) !important;
+  --placeholder: var(--kl-gray2) !important;
+  --sidebar: rgba(235, 229, 194, 0.74) !important;
+  --sidebar-secondary: rgba(213, 206, 163, 0.76) !important;
+  --sidebar-muted: rgba(213, 206, 163, 0.58) !important;
+  --card: rgba(247, 243, 214, 0.78) !important;
+  --card-border: rgba(67, 67, 108, 0.14) !important;
+  --card-edge: rgba(67, 67, 108, 0.12) !important;
+  --border: rgba(67, 67, 108, 0.11) !important;
+  --glass: rgba(247, 243, 214, 0.86) !important;
+  --glass-border: rgba(67, 67, 108, 0.20) !important;
+  --onyx-frame: rgba(242, 236, 188, 0.88) !important;
+  --onyx-well: rgba(229, 221, 176, 0.76) !important;
+  --onyx-raised: rgba(247, 243, 214, 0.92) !important;
+  --onyx-selected: rgba(213, 206, 163, 0.88) !important;
+  --onyx-key: rgba(242, 236, 188, 0.95) !important;
+
+  --vscode-foreground: var(--kl-ink1) !important;
+  --vscode-editor-background: transparent !important;
+  --vscode-editor-foreground: var(--kl-ink1) !important;
+  --vscode-sideBar-background: rgba(235, 229, 194, 0.84) !important;
+  --vscode-sideBar-foreground: var(--kl-gray2) !important;
+  --vscode-titleBar-activeBackground: rgba(235, 229, 194, 0.84) !important;
+  --vscode-titleBar-activeForeground: var(--kl-ink1) !important;
+  --vscode-focusBorder: var(--kl-ink2) !important;
+  --vscode-textLink-foreground: var(--kl-ink2) !important;
+
+  /* Kanagawa Lotus Prism Syntax Tokens (jetbox.css) */
+  --syntax-default-fg: #545464 !important;
+  --syntax-comment: #8A8980 !important;
+  --syntax-punctuation: #716E61 !important;
+  --syntax-property: #4D699B !important;
+  --syntax-deleted: #C84053 !important;
+  --syntax-inserted: #6F894E !important;
+  --syntax-tag: #77713F !important;
+  --syntax-constant: #CC6D00 !important;
+  --syntax-number: #B35B79 !important;
+  --syntax-string: #6F894E !important;
+  --syntax-attr-name: #77713F !important;
+  --syntax-builtin: #4E8CA2 !important;
+  --syntax-operator: #836F4A !important;
+  --syntax-variable: #77713F !important;
+  --syntax-attr-value: #6F894E !important;
+  --syntax-keyword: #624C83 !important;
+  --syntax-function: #4D699B !important;
+  --syntax-class-name: #597B75 !important;
+  --syntax-regex: #836F4A !important;
+}
+
+/* Tailwind v4 --color-* bridge */
+body:not(.theme-light),
+body.theme-light {
+  --color-background: var(--background) !important;
+  --color-foreground: var(--foreground) !important;
+  --color-content: var(--content) !important;
+  --color-primary: var(--primary) !important;
+  --color-primary-foreground: var(--primary-foreground) !important;
+  --color-secondary: var(--secondary) !important;
+  --color-secondary-foreground: var(--secondary-foreground) !important;
+  --color-muted: var(--muted) !important;
+  --color-muted-foreground: var(--muted-foreground) !important;
+  --color-sidebar: var(--sidebar) !important;
+  --color-sidebar-secondary: var(--sidebar-secondary) !important;
+  --color-sidebar-muted: var(--sidebar-muted) !important;
+  --color-card: var(--card) !important;
+  --color-card-border: var(--card-border) !important;
+  --color-border: var(--border) !important;
+  --color-placeholder: var(--placeholder) !important;
+}
+
+body[data-agy-theme][data-newux-theme],
+body[data-agy-theme] {
+  --nux-composer-radius: 16px !important;
+  --nux-composer-frame-radius: 16px !important;
+}
+
+/* ============================================================================
+   1. Sharp Unblurred Wallpaper + Directional Scrim (rendered on body::before)
+   ============================================================================ */
+html {
+  background-color: #121720 !important;
+  overflow: clip !important;
+}
+
+body {
+  background: transparent !important;
+  color: var(--kw-fujiWhite) !important;
+}
+
+body.theme-light {
+  color: var(--kl-ink1) !important;
+}
+
+/* Keep top-right clearer so the character & ripples stay crisp, darken
+   chat/left reading zones lightly without ANY blur filter */
+body:not(.theme-light)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0 !important;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+  background-image:
+    radial-gradient(48% 46% at 86% 18%, rgba(12, 17, 25, 0.14) 0%, rgba(12, 17, 25, 0.54) 100%),
+    linear-gradient(108deg, rgba(11, 15, 23, 0.56) 0%, rgba(11, 15, 23, 0.40) 56%, rgba(11, 15, 23, 0.22) 100%);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+}
+
+body.theme-light::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0 !important;
+  pointer-events: none;
+  will-change: transform;
+  transform: translateZ(0);
+  background-image:
+    radial-gradient(52% 48% at 86% 18%, rgba(242, 236, 188, 0.36) 0%, rgba(242, 236, 188, 0.72) 100%),
+    linear-gradient(180deg, rgba(242, 236, 188, 0.56) 0%, rgba(242, 236, 188, 0.72) 100%);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+}
+
+#root,
+.agy-shell,
+body > div[class*="h-screen"] {
+  position: relative;
+  z-index: 1;
+}
+
+html body #root,
+html body #root > div,
+html body #root > div > div,
+html body .agy-shell,
+html body .agy-inset-shell,
+html body .agy-sheet,
+html body .agy-sheet[data-sheet-inset],
+html body [data-split-root],
+html body [data-split-sash],
+html body [data-tiling-pane],
+html body [data-tiling-pane] > [data-pane-id],
+html body .browser-hole-opaque:not([data-testid="conversation-list-sidebar"]):not([role="navigation"][aria-label="Sidebar"]):not([role="dialog"]):not([role="menu"]):not(.monaco-editor),
+html body [data-main-content-header],
+html body [data-main-content-body],
+html body [data-main-content-body] > div,
+html body .h-screen.w-screen,
+html body .h-screen.w-screen > div:not([data-testid="title-menu-bar"]),
+html body main,
+html body [data-main-content-body] [class*="overflow-y-auto"]:not([role="listbox"]):not([role="menu"]):not([role="dialog"]):not([role="alertdialog"]):not(.agy-overlay):not(.surface-glass):not(.surface-opaque):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-mention-menu]),
+html body [class*="bg-background"]:not([role="dialog"]):not([role="alertdialog"]):not([role="menu"]):not([role="listbox"]):not([role="tooltip"]):not([class*="bg-card"]):not(.surface-opaque):not(.surface-glass):not(.agy-overlay):not(.agy-dialog):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-testid="side-question-panel"]):not([data-testid="side-panel-popover"]):not([class*="shadow-lg"]):not([class*="shadow-xl"]):not([class*="shadow-2xl"]),
+html body [class*="bg-content"],
+html body [class*="bg-editor"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Unified, rounded smoked panels (Center Chat Body & Right Side Panel) */
+body:not(.theme-light):not([data-has-browser-hole="true"]) .browser-hole-ancestor[data-side-panel-focus-scope="true"]:not([data-has-browser-hole="true"]) {
+  background-color: rgba(12, 17, 26, 0.42) !important;
+  border: 1px solid rgba(122, 168, 159, 0.18) !important;
+  border-radius: 14px !important;
+  margin: 6px 6px 6px 0 !important;
+  width: calc(100% - 6px) !important;
+  height: calc(100% - 12px) !important;
+  overflow: hidden !important;
+}
+
+body.theme-light:not([data-has-browser-hole="true"]) .browser-hole-ancestor[data-side-panel-focus-scope="true"]:not([data-has-browser-hole="true"]) {
+  background-color: rgba(242, 236, 188, 0.66) !important;
+  border: 1px solid rgba(67, 67, 108, 0.18) !important;
+  border-radius: 14px !important;
+  margin: 6px 6px 6px 0 !important;
+  width: calc(100% - 6px) !important;
+  height: calc(100% - 12px) !important;
+  overflow: hidden !important;
+}
+
+/* When side panel is maximized, hide the overlaid main chat pane underneath so content never bleeds through */
+.agy-sheet[data-side-panel-maximized="true"] [data-testid="aux-pane-split"] > div:first-child {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 150ms ease !important;
+}
+
+body:not([data-has-browser-hole="true"]) .agy-sheet[data-side-panel-maximized="true"] .browser-hole-ancestor[data-side-panel-focus-scope="true"]:not([data-has-browser-hole="true"]) {
+  margin: 6px !important;
+  width: calc(100% - 12px) !important;
+}
+
+body:not(.theme-light):not([data-has-browser-hole="true"]) .agy-sheet[data-side-panel-maximized="true"] .browser-hole-ancestor[data-side-panel-focus-scope="true"]:not([data-has-browser-hole="true"]) {
+  background-color: rgba(12, 17, 26, 0.56) !important;
+}
+
+body.theme-light:not([data-has-browser-hole="true"]) .agy-sheet[data-side-panel-maximized="true"] .browser-hole-ancestor[data-side-panel-focus-scope="true"]:not([data-has-browser-hole="true"]) {
+  background-color: rgba(242, 236, 188, 0.78) !important;
+}
+
+[data-side-panel-body] [data-side-panel-focus-scope="true"] {
+  background: transparent !important;
+  border: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+}
+
+[data-side-panel-focus-scope="true"] :is([data-side-panel-strip], [data-side-panel-body]) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+body:not(.theme-light) [data-side-panel-strip],
+body.theme-light [data-side-panel-strip] {
+  border-bottom: none !important;
+}
+
+[data-side-panel-strip] :is(button, [role="tab"]) {
+  border-radius: 8px !important;
+}
+
+/* Round center main content card uniformly even when side panel is docked */
+html body .agy-sheet[data-sheet-inset] [data-main-content-body] {
+  margin: 2px 6px 6px 6px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(126, 156, 216, 0.14) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+body.theme-light .agy-sheet[data-sheet-inset] [data-main-content-body] {
+  border-color: rgba(67, 67, 108, 0.16) !important;
+}
+
+html body .agy-sheet[data-sheet-inset] :is([data-main-content-body], [data-side-panel-body])::after {
+  box-shadow: none !important;
+}
+
+/* Prevent inner diff/review cards inside right panel from double-stacking darkness over 0.42 backdrop */
+body:not(.theme-light) [data-side-panel-focus-scope="true"] [class~="bg-card"]:not(button):not([role="button"]):not(a):not(.agy-overlay):not(.surface-glass):not(.surface-opaque):not(.surface-composer-card):not([role="menu"]):not([role="listbox"]):not([role="dialog"]):not([role="alertdialog"]):not([role="tooltip"]):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-mention-menu]) {
+  background-color: rgba(27, 22, 38, 0.48) !important;
+}
+
+body.theme-light [data-side-panel-focus-scope="true"] [class~="bg-card"]:not(button):not([role="button"]):not(a):not(.agy-overlay):not(.surface-glass):not(.surface-opaque):not(.surface-composer-card):not([role="menu"]):not([role="listbox"]):not([role="dialog"]):not([role="alertdialog"]):not([role="tooltip"]):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-mention-menu]) {
+  background-color: rgba(252, 245, 248, 0.56) !important;
+}
+
+/* Keep Monaco code editor & interactive terminal cleanly tinted without double-stacking inside side panel */
+body:not(.theme-light) .monaco-editor,
+body:not(.theme-light) .monaco-editor-background,
+body:not(.theme-light) .xterm,
+body:not(.theme-light) .xterm-viewport {
+  background-color: rgba(12, 17, 26, 0.64) !important;
+}
+
+body:not(.theme-light) [data-side-panel-focus-scope="true"] :is(.monaco-editor, .monaco-editor-background, .xterm, .xterm-viewport) {
+  background-color: rgba(12, 17, 26, 0.34) !important;
+}
+
+body:not(.theme-light) .monaco-editor .margin {
+  background-color: transparent !important;
+}
+
+/* Soften Monaco inline diff insert/delete fills so edited code remains readable */
+body:not(.theme-light) .monaco-editor .line-insert,
+body:not(.theme-light) .monaco-editor .dirty-diff-added-pattern {
+  background-color: rgba(152, 187, 108, 0.10) !important;
+}
+
+body:not(.theme-light) .monaco-editor .line-delete {
+  background-color: rgba(228, 104, 118, 0.12) !important;
+}
+
+/* ============================================================================
+   2. Chrome: Title Bar & Sidebar (NO blur — crisp translucent tint)
+   ============================================================================ */
+[data-testid="title-menu-bar"] {
+  background: rgba(13, 17, 25, 0.74) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+}
+
+div:has(> div > [data-testid="title-menu-bar"]),
+div:has(> [data-testid="title-menu-bar"]),
+[data-testid="title-menu-bar"] {
+  position: relative !important;
+  z-index: 100 !important;
+  overflow: visible !important;
+}
+
+div:has(> div > [data-testid="title-menu-bar"]:has([data-browser-occluder="true"], [data-testid="title-menu-bar-option"])),
+div:has(> [data-testid="title-menu-bar"]:has([data-browser-occluder="true"], [data-testid="title-menu-bar-option"])),
+[data-testid="title-menu-bar"]:has([data-browser-occluder="true"], [data-testid="title-menu-bar-option"]) {
+  z-index: 8000 !important;
+}
+
+body.theme-light [data-testid="title-menu-bar"] {
+  background: rgba(235, 229, 194, 0.82) !important;
+  border-bottom: none !important;
+}
+
+:is([data-testid="conversation-list-sidebar"], [data-testid="settings-sidebar"], div[role="navigation"][aria-label="Sidebar"]):not([role="navigation"] [data-testid="conversation-list-sidebar"]) {
+  background-color: var(--sidebar) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(126, 156, 216, 0.14) !important;
+  border-radius: 14px !important;
+  margin: 6px 0 6px 6px !important;
+  width: calc(100% - 6px) !important;
+  height: calc(100% - 12px) !important;
+  overflow: hidden !important;
+}
+
+/* Re-align floating top-left/top-right icon clusters inside the 6px-inset rounded Sidebar / Side Panel */
+div.absolute.left-0.top-0.z-50:has([data-testid="sidebar-toggle"][aria-expanded="true"]) {
+  top: 6px !important;
+  left: 6px !important;
+}
+
+body:not([data-has-browser-hole="true"]) div.absolute.right-0.z-50:has([data-testid="toggle-aux-sidebar"][aria-expanded="true"]) {
+  top: 6px !important;
+  right: 6px !important;
+}
+
+/* Điểm 4: Subtle vertical depth gradient on sidebar canvas (inset rounded frame, no hard vertical bar) */
+body:not(.theme-light) :is([data-testid="conversation-list-sidebar"], [data-testid="settings-sidebar"], div[role="navigation"][aria-label="Sidebar"]):not([role="navigation"] [data-testid="conversation-list-sidebar"]) {
+  background-image: linear-gradient(180deg, rgba(16, 22, 33, 0.72) 0%, rgba(12, 17, 26, 0.54) 55%, rgba(10, 14, 22, 0.72) 100%) !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body.theme-light :is([data-testid="conversation-list-sidebar"], [data-testid="settings-sidebar"], div[role="navigation"][aria-label="Sidebar"]):not([role="navigation"] [data-testid="conversation-list-sidebar"]) {
+  background-image: linear-gradient(180deg, rgba(235, 229, 194, 0.78) 0%, rgba(235, 229, 194, 0.64) 55%, rgba(229, 221, 176, 0.78) 100%) !important;
+  background-color: transparent !important;
+  border-color: rgba(67, 67, 108, 0.16) !important;
+  box-shadow: none !important;
+}
+
+/* Strip duplicate background & stray right-edge vertical bars from nested .bg-sidebar wrappers/rows */
+div[role="navigation"][aria-label="Sidebar"] [class~="bg-sidebar"],
+[data-testid="conversation-list-sidebar"] [class~="bg-sidebar"] {
+  background-color: transparent !important;
+  border: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+button[data-project-card="true"],
+[data-testid="project-header"] {
+  border: none !important;
+  border-right: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep sticky sidebar headers readable when scrolled without harsh borders */
+body:not(.theme-light) [data-testid="conversation-list-sidebar"] div[class*="sticky"],
+body:not(.theme-light) div[role="navigation"][aria-label="Sidebar"] div[class*="sticky"] {
+  background-color: rgba(14, 18, 26, 0.88) !important;
+  border: none !important;
+  z-index: 2 !important;
+}
+
+body.theme-light [data-testid="conversation-list-sidebar"] div[class*="sticky"],
+body.theme-light div[role="navigation"][aria-label="Sidebar"] div[class*="sticky"] {
+  background-color: rgba(229, 221, 176, 0.92) !important;
+  border: none !important;
+  z-index: 2 !important;
+}
+
+/* Active conversation highlight — clean 1px border, no curved left block */
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) :is([class~="bg-sidebar-secondary"], [data-selected="true"]) {
+  background-color: var(--sidebar-secondary) !important;
+  border: 1px solid rgba(230, 195, 132, 0.48) !important;
+  box-shadow: none !important;
+  border-radius: 8px !important;
+}
+
+/* Remove dark fade overlay / mask behind row action buttons & keep sidebar project rows clean */
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) *,
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) *::before,
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) *::after {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) [style*="linear-gradient"],
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) [style*="linear-gradient"],
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) [class*="bg-gradient-"],
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) [class*="bg-gradient-"],
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) [class*="bg-linear-"],
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) [class*="bg-linear-"],
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) [class*="from-sidebar"],
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) [class*="from-background"],
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) div[class*="absolute"],
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) div[class*="pointer-events-none"],
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row) .absolute.top-0.bottom-0.-right-1,
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) .absolute.top-0.bottom-0.-right-1,
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) .agy-row-actions,
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) .agy-row-actions::before,
+[data-testid="conversation-row-history"] .agy-row-actions,
+[data-testid="conversation-row-history"] .agy-row-actions::before,
+.agy-sidebar-row .agy-row-actions,
+.agy-sidebar-row .agy-row-actions::before {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Fade sidebar row title text smoothly before right-edge action icons so text never collides with pin/more buttons */
+:is([data-testid="conversation-row-sidebar"], .agy-sidebar-row):has(.agy-row-actions):is(:hover, :focus-within, :has(.agy-row-actions.opacity-100)) > div.grow.min-w-0 {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 58px), transparent calc(100% - 14px)) !important;
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 58px), transparent calc(100% - 14px)) !important;
+}
+
+button[data-project-card="true"],
+[data-testid="project-header"],
+[data-testid="project-header"]:hover,
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) [class~="bg-card"]:not(button):not([role="button"]):not(a) {
+  border-radius: 8px !important;
+}
+
+/* Điểm 1: Soft slate folder pills on project headers (zero border, native text/weight preserved) */
+body:not(.theme-light) :is(button[data-project-card="true"], [data-testid="project-header"]) {
+  background-color: rgba(26, 38, 56, 0.56) !important;
+}
+
+body:not(.theme-light) :is(button[data-project-card="true"], [data-testid="project-header"]):hover {
+  background-color: rgba(36, 54, 76, 0.76) !important;
+}
+
+body.theme-light :is(button[data-project-card="true"], [data-testid="project-header"]) {
+  background-color: rgba(213, 206, 163, 0.42) !important;
+}
+
+body.theme-light :is(button[data-project-card="true"], [data-testid="project-header"]):hover {
+  background-color: rgba(213, 206, 163, 0.66) !important;
+}
+
+/* Điểm 3: Subtle section dividers above scroll area & above footer + soft nav/footer pills */
+body:not(.theme-light) div[role="navigation"][aria-label="Sidebar"] > div.h-px.shrink-0 {
+  background-color: rgba(122, 168, 159, 0.14) !important;
+}
+
+body.theme-light div[role="navigation"][aria-label="Sidebar"] > div.h-px.shrink-0 {
+  background-color: rgba(67, 67, 108, 0.14) !important;
+}
+
+body:not(.theme-light) div[role="navigation"][aria-label="Sidebar"] :is([data-testid="automations-button"], a[href*="customizations"], [data-testid="settings-button"]):not([class*="bg-sidebar-secondary"]) {
+  background-color: rgba(22, 30, 44, 0.24) !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+}
+
+body:not(.theme-light) div[role="navigation"][aria-label="Sidebar"] :is([data-testid="automations-button"], a[href*="customizations"], [data-testid="settings-button"]):hover {
+  background-color: rgba(34, 52, 72, 0.56) !important;
+  border-color: rgba(122, 168, 159, 0.18) !important;
+}
+
+body.theme-light div[role="navigation"][aria-label="Sidebar"] :is([data-testid="automations-button"], a[href*="customizations"], [data-testid="settings-button"]):not([class*="bg-sidebar-secondary"]) {
+  background-color: rgba(213, 206, 163, 0.20) !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+}
+
+body.theme-light div[role="navigation"][aria-label="Sidebar"] :is([data-testid="automations-button"], a[href*="customizations"], [data-testid="settings-button"]):hover {
+  border-color: rgba(67, 67, 108, 0.14) !important;
+}
+
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) [class~="bg-card"]:not(button):not([role="button"]):not(a) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* + New Conversation CTA pill */
+body:not(.theme-light) :is(a, button, [role="button"])[class*="bg-card"]:not([data-project-card="true"]) {
+  background: linear-gradient(135deg, rgba(28, 46, 66, 0.88), rgba(38, 68, 88, 0.82)) !important;
+  border: 1px solid rgba(122, 168, 159, 0.42) !important;
+  border-radius: 10px !important;
+  color: var(--kw-fujiWhite) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24) !important;
+}
+
+body:not(.theme-light) :is(a, button, [role="button"])[class*="bg-card"]:not([data-project-card="true"]):hover {
+  border-color: var(--kw-carpYellow) !important;
+}
+
+/* ============================================================================
+   3. Reading Clarity Over Sharp Wallpaper (Crisp Tinted Cards, Zero Blur)
+   ============================================================================ */
+/* Assistant response surface — lighter ink veil so wallpaper breathes cleanly while keeping >= 4.5:1 contrast */
+body:not(.theme-light) :is(.leading-relaxed, [class*="prose"]):not(label):not(span):not(:is(.leading-relaxed, [class*="prose"]) *):not(:is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-popover-popup], [data-hover-card-popup], [data-select-popup], [data-mention-menu], .agy-overlay, .surface-glass, .surface-opaque) *) {
+  background-color: rgba(13, 18, 27, 0.66) !important;
+  border: 1px solid rgba(126, 156, 216, 0.14) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  line-height: 1.62 !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+body.theme-light :is(.leading-relaxed, [class*="prose"]):not(label):not(span):not(:is(.leading-relaxed, [class*="prose"]) *):not(:is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-popover-popup], [data-hover-card-popup], [data-select-popup], [data-mention-menu], .agy-overlay, .surface-glass, .surface-opaque) *) {
+  background-color: rgba(248, 244, 218, 0.82) !important;
+  border: 1px solid rgba(67, 67, 108, 0.14) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  line-height: 1.62 !important;
+  box-shadow: 0 2px 12px rgba(67, 67, 108, 0.06) !important;
+  backdrop-filter: none !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Prevent nested .leading-relaxed / prose wrappers from stacking double boxes */
+.leading-relaxed .leading-relaxed,
+.leading-relaxed [class*="prose"],
+[class*="prose"] .leading-relaxed,
+[class*="prose"] [class*="prose"],
+[data-testid="user-input-step"] .leading-relaxed,
+[class*="user-input-step"] .leading-relaxed,
+[data-mention-menu] .leading-relaxed {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+/* Contain markdown tables (.md-table-bleed), code blocks, and display math cleanly inside response cards */
+.md-table-bleed .md-table-host[data-width-mode],
+.md-table-bleed .md-table-host[data-width-mode]:dir(rtl),
+[data-markdown-root] .md-table-host,
+.leading-relaxed .md-table-host,
+[class*="prose"] .md-table-host {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  margin-inline-start: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+[data-markdown-root],
+[data-bubble-side="agent"] > div {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove redundant outer bg-muted frame/padding on new agent bubble wrapper so .leading-relaxed card owns full width */
+[data-testid="agent-response"] [data-bubble-side="agent"] > div.bg-muted:has([data-markdown-root]) {
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+[data-markdown-root] .md-table-scroll {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  box-sizing: border-box !important;
+}
+
+[data-markdown-root] > table,
+.leading-relaxed > table,
+[class*="prose"] > table {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  border-collapse: collapse !important;
+}
+
+[data-markdown-root] :is(pre, .md-math-display) {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+}
+
+/* Isolate style invalidation per chat turn and sidebar row (avoid contain: layout stacking-context traps) */
+[data-testid="agent-response"],
+[data-testid="conversation-row-sidebar"] {
+  contain: style;
+}
+
+/* Agent response top-left peeking badge (mirrored with user avatar) */
+[data-testid="agent-response"],
+[data-testid="agent-response"] [data-step-list],
+[data-testid="agent-response"] div[class~="px-2"][class~="py-1"]:has(> [data-markdown-root]),
+[data-testid="agent-response"] [data-bubble-side="agent"]:has([data-markdown-root]) {
+  overflow: visible !important;
+}
+
+[data-testid="agent-response"] :is(div[class~="px-2"][class~="py-1"]:has(> [data-markdown-root]), [data-bubble-side="agent"]:has([data-markdown-root])) {
+  position: relative !important;
+  isolation: isolate !important;
+  margin-top: 23px !important;
+  margin-left: 6px !important;
+}
+
+[data-testid="agent-response"] div[class~="px-2"][class~="py-1"]:has(> [data-markdown-root]) > [data-markdown-root],
+[data-testid="agent-response"] [data-bubble-side="agent"]:has([data-markdown-root]) > div:has([data-markdown-root]) {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+[data-testid="agent-response"] :is(div[class~="px-2"][class~="py-1"]:has(> [data-markdown-root]), [data-bubble-side="agent"]:has([data-markdown-root]))::before {
+  content: "" !important;
+  position: absolute !important;
+  top: -20px !important;
+  left: 0px !important;
+  width: 36px !important;
+  height: 36px !important;
+  z-index: 0 !important;
+  border-radius: 6px !important;
+  transform: rotate(-18deg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border: none !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30) !important;
+  pointer-events: none !important;
+}
+
+/* Composer box: dark/light tinted tray (so top workspace toolbar stays crisp) + subtle gradient inner card */
+body:not(.theme-light) :is(.surface-composer, [class~="p-px"][class~="bg-card-border"]:not(.agy-user-bubble-frame)) {
+  background-color: rgba(23, 20, 33, 0.84) !important;
+  background-image: linear-gradient(135deg, rgba(29, 23, 41, 0.88) 0%, rgba(23, 20, 33, 0.82) 100%) !important;
+  border: 1px solid rgba(156, 213, 201, 0.42) !important;
+  padding: 1px !important;
+  border-radius: 16px !important;
+  overflow: visible !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body:not(.theme-light) :is(.surface-composer > .surface-composer-card, [class~="p-px"][class~="bg-card-border"]:not(.agy-user-bubble-frame) > [class~="bg-card"]:not([role="listbox"]):not([data-mention-menu])) {
+  background-color: transparent !important;
+  background-image: linear-gradient(125deg, rgba(28, 52, 70, 0.48) 0%, rgba(18, 24, 34, 0.40) 52%, rgba(56, 46, 30, 0.44) 100%) !important;
+  border: none !important;
+  border-radius: 15px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body.theme-light :is(.surface-composer, [class~="p-px"][class~="bg-card-border"]:not(.agy-user-bubble-frame)) {
+  background-color: rgba(244, 231, 236, 0.90) !important;
+  background-image: linear-gradient(180deg, rgba(252, 245, 248, 0.92) 0%, rgba(244, 231, 236, 0.88) 100%) !important;
+  border: 1px solid rgba(125, 72, 109, 0.28) !important;
+  padding: 1px !important;
+  border-radius: 16px !important;
+  overflow: visible !important;
+  box-shadow: 0 6px 18px rgba(62, 52, 66, 0.10) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body.theme-light :is(.surface-composer > .surface-composer-card, [class~="p-px"][class~="bg-card-border"]:not(.agy-user-bubble-frame) > [class~="bg-card"]:not([role="listbox"]):not([data-mention-menu])) {
+  background-color: transparent !important;
+  background-image: linear-gradient(180deg, rgba(252, 249, 230, 0.86) 0%, rgba(242, 236, 188, 0.80) 100%) !important;
+  border: none !important;
+  border-radius: 15px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-testid="queued-messages-card"] {
+  box-shadow: none !important;
+}
+
+/* User message bubble: rich Kanagawa wave-blue gradient with crisp unblurred backdrop + top-left peeking avatar */
+[class*="user-input-step"],
+[class*="user-input-step"] > div,
+body .agy-user-bubble-frame,
+body [class*="group/user-input-step"] [class*="bg-card-border"],
+body [data-testid="user-input-step"] [class*="bg-card-border"] {
+  overflow: visible !important;
+}
+
+body .agy-user-bubble-frame,
+body [class*="group/user-input-step"] [class*="bg-card-border"],
+body [data-testid="user-input-step"] [class*="bg-card-border"] {
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  isolation: isolate !important;
+}
+
+body .agy-user-bubble-frame:has(> [data-testid="user-message-bubble"]) {
+  margin-top: 27px !important;
+  margin-right: 14px !important;
+}
+
+body .agy-user-bubble-frame:has(> [data-testid="user-message-bubble"])::before {
+  content: "" !important;
+  position: absolute !important;
+  top: -24px !important;
+  left: auto !important;
+  right: -8px !important;
+  width: 36px !important;
+  height: 36px !important;
+  z-index: 0 !important;
+  border-radius: 6px !important;
+  transform: rotate(18deg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  border: 1.5px solid rgba(122, 168, 159, 0.58) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30) !important;
+  pointer-events: none !important;
+}
+
+body.theme-light .agy-user-bubble-frame:has(> [data-testid="user-message-bubble"])::before {
+  border-color: rgba(67, 67, 108, 0.38) !important;
+  box-shadow: 0 3px 10px rgba(67, 67, 108, 0.16) !important;
+}
+
+body:not(.theme-light) :is(.agy-user-bubble, [data-testid="user-message-bubble"], [class*="group/user-input-step"] [class*="bg-card-border"] > [class~="bg-card"], [data-testid="user-input-step"] [class*="bg-card-border"] > [class~="bg-card"]) {
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  background: linear-gradient(135deg, rgba(28, 52, 74, 0.58), rgba(22, 40, 58, 0.54)) !important;
+  border: 1px solid rgba(122, 168, 159, 0.42) !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.20) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body.theme-light :is(.agy-user-bubble, [data-testid="user-message-bubble"], [class*="group/user-input-step"] [class*="bg-card-border"] > [class~="bg-card"], [data-testid="user-input-step"] [class*="bg-card-border"] > [class~="bg-card"]) {
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(67, 67, 108, 0.26) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 12px rgba(67, 67, 108, 0.08) !important;
+}
+
+/* Standalone cards & tool step cards outside sidebar (e.g. "3 files changed") */
+[class~="bg-card"]:not(button):not([role="button"]):not(a):not([class*="user-input"]):not([data-testid="conversation-list-sidebar"] *):not([role="navigation"] *):not(.agy-overlay):not(.surface-glass):not(.surface-opaque):not([role="tooltip"]):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-mention-menu]) {
+  background-color: var(--card) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 12px !important;
+}
+
+/* Strip redundant borders when a card wrapper sits inside another card (e.g. file-changed / diff sections) */
+[class~="bg-card"] [class~="bg-card"]:not(button):not([role="button"]):not(a):not(.agy-overlay):not(.surface-glass):not(.surface-opaque):not([role="menu"]):not([role="listbox"]):not([role="dialog"]):not([role="alertdialog"]):not([role="tooltip"]):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-mention-menu]):not([role="dialog"] *):not([role="alertdialog"] *):not([data-popover-popup] *):not([data-hover-card-popup] *):not(.agy-overlay *) {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Text shadow for any subtle text sitting directly on the wallpaper */
+body:not(.theme-light) {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+body:not(.theme-light) pre,
+body:not(.theme-light) code,
+body:not(.theme-light) input,
+body:not(.theme-light) textarea {
+  text-shadow: none;
+}
+
+/* ============================================================================
+   4. Code Blocks & Inline Code
+   ============================================================================ */
+body:not(.theme-light) :is([class*="code-block"]:not(.code-block), pre > div[class*="rounded-xl"][class*="bg-muted"], pre > div[class*="rounded-lg"][class*="bg-muted"], .leading-relaxed div[class*="rounded-xl"][class*="bg-muted"], .leading-relaxed div[class*="rounded-lg"][class*="bg-muted"]) {
+  background-color: rgba(13, 19, 29, 0.72) !important;
+  border: 1px solid rgba(122, 168, 159, 0.24) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+body:not(.theme-light) pre > code:only-child {
+  display: block;
+  background-color: rgba(13, 19, 29, 0.72) !important;
+  border: 1px solid rgba(126, 156, 216, 0.14) !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+}
+
+body:not(.theme-light) :is(pre > div[class*="rounded-xl"][class*="bg-muted"], .leading-relaxed div[class*="rounded-xl"][class*="bg-muted"]) > div:first-child {
+  background-color: rgba(28, 46, 66, 0.42) !important;
+  border-bottom: 1px solid rgba(122, 168, 159, 0.16) !important;
+  color: var(--kw-carpYellow) !important;
+}
+
+body.theme-light pre > code:only-child {
+  display: block;
+  background-color: rgba(235, 229, 194, 0.92) !important;
+  border: 1px solid var(--kl-white0) !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+}
+
+body.theme-light [class*="code-block"]:not(.code-block),
+body.theme-light pre > div[class*="rounded-xl"][class*="bg-muted"],
+body.theme-light pre > div[class*="rounded-lg"][class*="bg-muted"],
+body.theme-light .leading-relaxed div[class*="rounded-xl"][class*="bg-muted"],
+body.theme-light .leading-relaxed div[class*="rounded-lg"][class*="bg-muted"] {
+  background-color: rgba(235, 229, 194, 0.92) !important;
+  border: 1px solid var(--kl-white0) !important;
+  border-radius: 10px !important;
+}
+
+/* Strip redundant inner .code-block / <pre> boxes inside fenced code cards without :has() */
+html body :is([class*="code-block"]:not(.code-block), div[class*="rounded-xl"][class*="bg-muted"], div[class*="rounded-lg"][class*="bg-muted"]) :is(pre, .code-block) {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html body :is([class*="code-block"]:not(.code-block), div[class*="rounded-xl"][class*="bg-muted"], div[class*="rounded-lg"][class*="bg-muted"]) pre > code:only-child {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+body:not(.theme-light) :not(pre) > code {
+  background-color: rgba(28, 42, 58, 0.78) !important;
+  color: var(--kw-carpYellow) !important;
+  border: none !important;
+  border-radius: 5px !important;
+  padding: 0.1em 0.38em !important;
+}
+
+body.theme-light :not(pre) > code {
+  background-color: rgba(213, 206, 163, 0.65) !important;
+  color: var(--kl-ink2) !important;
+  border-radius: 5px !important;
+  padding: 0.1em 0.38em !important;
+}
+
+/* ============================================================================
+   5. Accessibility, Menus, Buttons & Scrollbar (native Antigravity fonts kept)
+   ============================================================================ */
+body:not(.theme-light) .leading-relaxed :is(h1, h2, h3) {
+  color: #F4EFE0 !important;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href] {
+  cursor: pointer;
+}
+
+button,
+[role="button"],
+[data-testid="conversation-row-sidebar"],
+.agy-sidebar-row {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+:is(button, a, input, textarea, select, [role="button"], [tabindex]):focus-visible:not(.no-focus-ring) {
+  outline: 2px solid rgba(230, 195, 132, 0.72) !important;
+  outline-offset: 2px !important;
+}
+
+body.theme-light :is(button, a, input, textarea, select, [role="button"], [tabindex]):focus-visible:not(.no-focus-ring) {
+  outline: 2px solid rgba(67, 67, 108, 0.72) !important;
+}
+
+body:not(.theme-light) ::selection {
+  background: var(--kw-waveBlue2);
+  color: var(--kw-fujiWhite);
+}
+
+/* Fix .text-background contrast when --background is transparent (e.g. voice pill & scroll buttons) */
+body:not(.theme-light) .text-background,
+body:not(.theme-light) [data-testid="voice-live-pill"]:not([class*="bg-red"]),
+body:not(.theme-light) [data-testid="voice-live-pill"]:not([class*="bg-red"]) button,
+body:not(.theme-light) [data-testid="voice-live-pill"]:not([class*="bg-red"]) svg,
+body:not(.theme-light) [data-testid="voice-start-button"],
+body:not(.theme-light) [data-testid="voice-start-button"] svg {
+  color: var(--kw-sumiInk0) !important;
+}
+
+body.theme-light .text-background,
+body.theme-light [data-testid="voice-live-pill"]:not([class*="bg-red"]),
+body.theme-light [data-testid="voice-live-pill"]:not([class*="bg-red"]) button,
+body.theme-light [data-testid="voice-live-pill"]:not([class*="bg-red"]) svg,
+body.theme-light [data-testid="voice-start-button"],
+body.theme-light [data-testid="voice-start-button"] svg {
+  color: var(--kl-white3) !important;
+}
+
+body:not(.theme-light) [data-testid="voice-live-pill"]:not([class*="bg-red"]) {
+  background-color: var(--kw-carpYellow) !important;
+  box-shadow: 0 2px 10px rgba(230, 195, 132, 0.28) !important;
+}
+
+body.theme-light [data-testid="voice-live-pill"]:not([class*="bg-red"]) {
+  background-color: var(--kl-ink2) !important;
+}
+
+body:not(.theme-light) button[data-testid="send-button"]:not(:disabled),
+body:not(.theme-light) button[data-tooltip-id*="input-send-button"]:not([data-tooltip-id*="record"]):not([data-tooltip-id*="cancel"]):not(:disabled) {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 2px 10px rgba(230, 195, 132, 0.28) !important;
+}
+
+button[data-testid="send-button"]:not(:disabled) svg,
+button[data-tooltip-id*="input-send-button"]:not([data-tooltip-id*="record"]):not([data-tooltip-id*="cancel"]):not(:disabled) svg {
+  color: var(--primary-foreground) !important;
+}
+
+button[data-testid="send-button"]:disabled svg,
+button[data-testid="send-button-loading"] svg {
+  color: var(--muted-foreground) !important;
+}
+
+body:not(.theme-light) :is([role="menu"]:not(:empty), [role="listbox"]:not(:empty), .px-menu-content:not(:empty), [role="dialog"], [role="alertdialog"], [role="tooltip"], .compact-tooltip, [data-popover-popup], [data-select-popup], [data-hover-card-popup], [data-testid="title-menu-bar"] [data-browser-occluder="true"], div[class*="bg-background"][class*="shadow-lg"], div[class*="bg-background"][class*="shadow-xl"], div[class*="bg-background"][class*="shadow-2xl"], .agy-overlay, .surface-glass, .surface-opaque:not([data-testid="title-menu-bar"]):not(button):not([role="button"])) {
+  background-color: rgba(29, 23, 41, 0.97) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.15) !important;
+  border: 1px solid rgba(163, 184, 239, 0.22) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52) !important;
+}
+
+:is([role="menu"]:not(:empty), [role="listbox"]:not(:empty), .px-menu-content:not(:empty), [role="dialog"], [role="alertdialog"], [data-popover-popup], [data-select-popup], [data-hover-card-popup], .agy-overlay) {
+  border-radius: 12px !important;
+}
+
+body.theme-light :is([role="menu"]:not(:empty), [role="listbox"]:not(:empty), .px-menu-content:not(:empty), [role="dialog"], [role="alertdialog"], [role="tooltip"], .compact-tooltip, [data-popover-popup], [data-select-popup], [data-hover-card-popup], [data-testid="title-menu-bar"] [data-browser-occluder="true"], div[class*="bg-background"][class*="shadow-lg"], div[class*="bg-background"][class*="shadow-xl"], div[class*="bg-background"][class*="shadow-2xl"], .agy-overlay, .surface-glass, .surface-opaque:not([data-testid="title-menu-bar"]):not(button):not([role="button"])) {
+  background-color: rgba(250, 240, 244, 0.98) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.15) !important;
+  border: 1px solid rgba(125, 72, 109, 0.24) !important;
+  box-shadow: 0 12px 28px rgba(62, 52, 66, 0.16) !important;
+}
+
+/* Menu / dropdown / model-picker items tagged by pixelTheme.js */
+html body [role="menu"]:empty,
+html body [role="listbox"]:empty,
+html body .px-menu-content:empty {
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  height: 0 !important;
+}
+
+/* Preserve native overlay z-index tiers (5000 dialog < 6000 menu/popover < 7000 hover-card/toast < 8000 submenu < 8200 tooltip) */
+html body [data-mention-menu] {
+  z-index: 100 !important;
+}
+
+html body div:has(> [role="tooltip"]),
+html body div:has(> .compact-tooltip),
+html body [role="tooltip"],
+html body .compact-tooltip {
+  z-index: 8200 !important;
+}
+
+body:not(.theme-light) .px-menu-item,
+body:not(.theme-light) .px-listbox-item {
+  border-radius: 7px !important;
+  color: var(--kw-fujiWhite) !important;
+  cursor: pointer;
+}
+
+body:not(.theme-light) .px-menu-item:is(:hover, :focus, [data-highlighted]),
+body:not(.theme-light) .px-listbox-item:is(:hover, :focus, [data-highlighted], [aria-selected="true"]) {
+  background-color: rgba(45, 79, 103, 0.78) !important;
+  color: #F4EFE0 !important;
+}
+
+body.theme-light .px-menu-item:is(:hover, :focus, [data-highlighted]),
+body.theme-light .px-listbox-item:is(:hover, :focus, [data-highlighted], [aria-selected="true"]) {
+  background-color: rgba(213, 206, 163, 0.85) !important;
+  color: var(--kl-ink1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Tab-out / background power-save mode (toggled by bgEffects.js / __agyPowerState on blur/hidden) */
+html.agy-window-idle *,
+html.agy-window-idle *::before,
+html.agy-window-idle *::after {
+  animation-play-state: paused !important;
+}
+
+html.agy-window-idle [data-testid="title-menu-bar"],
+html.agy-window-idle :is([data-testid="conversation-list-sidebar"], [data-testid="settings-sidebar"], div[role="navigation"][aria-label="Sidebar"]),
+html.agy-window-idle :is(.leading-relaxed, [class*="prose"]),
+html.agy-window-idle :is(.surface-composer, .surface-composer-card, .agy-user-bubble, [data-testid="user-message-bubble"]),
+html.agy-window-idle :is(.agy-overlay, .surface-glass, .surface-opaque, [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-popover-popup], [data-select-popup], [data-hover-card-popup]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+body:not(.theme-light) ::-webkit-scrollbar-thumb {
+  background: rgba(122, 168, 159, 0.35);
+  border-radius: 9999px;
+}
+body:not(.theme-light) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 195, 132, 0.55);
+}
+
+/* === LUMINA-CUSTOM-SURFACE-START === */
+html { background-color: #171421 !important; }
+:root {
+  --agy-fx-effect: "water-surface";
+  --agy-fx-intensity: 0.4;
+  --agy-fx-hover: 1;
+  --agy-fx-click: 1;
+  --agy-composer-fx: "summer-tide";
+  --agy-composer-fx-intensity: 0.9;
+  --agy-composer-fx-typing: 1;
+  --agy-composer-fx-corners: 1;
+  --agy-show-gemini-quota: 1;
+  --agy-show-context-window: 1;
+}
+
+html[data-agy-composer-fx-active="1"] [data-testid="holiday-snow-overlay"],
+html[data-agy-composer-fx-active="1"] [data-testid="holiday-frost-overlay"] {
+  display: none !important;
+}
+
+html[data-agy-ctx-ring-active="1"] [data-testid="context-usage-indicator"] {
+  display: none !important;
+}
+
+body:not(.theme-light),
+body[data-agy-theme]:not(.theme-light),
+body[data-agy-theme]:not(.theme-light) .agy-inset-shell {
+  --primary: #E6A9BD !important;
+  --primary-foreground: #16161D !important;
+  --sidebar: rgba(20, 16, 29, 0.64) !important;
+  --sidebar-secondary: rgba(71, 50, 92, 0.72) !important;
+  --card: rgba(27, 22, 38, 0.68) !important;
+  --card-border: rgba(163, 184, 239, 0.18) !important;
+  --card-edge: rgba(156, 213, 201, 0.16) !important;
+  --border: rgba(163, 184, 239, 0.14) !important;
+  --glass: rgba(27, 22, 38, 0.80) !important;
+  --glass-border: rgba(156, 213, 201, 0.28) !important;
+  --onyx-frame: rgba(29, 23, 41, 0.86) !important;
+  --onyx-well: rgba(71, 50, 92, 0.45) !important;
+  --onyx-raised: rgba(27, 22, 38, 0.90) !important;
+  --onyx-selected: rgba(71, 50, 92, 0.82) !important;
+  --vscode-focusBorder: #A3B8EF !important;
+  --vscode-list-activeSelectionBackground: #47325C !important;
+  --vscode-textLink-foreground: #9CD5C9 !important;
+}
+
+body:not(.theme-light)::before {
+  background-image:
+    radial-gradient(48% 46% at 86% 18%, rgba(18, 14, 26, 0.13) 0%, rgba(18, 14, 26, 0.54) 100%),
+    linear-gradient(108deg, rgba(18, 14, 26, 0.56) 0%, rgba(18, 14, 26, 0.39) 56%, rgba(18, 14, 26, 0.22) 100%) !important;
+}
+
+[data-testid="title-menu-bar"] {
+  background: rgba(20, 16, 29, 0.74) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body:not(.theme-light) :is([data-testid="conversation-list-sidebar"], [data-testid="settings-sidebar"], div[role="navigation"][aria-label="Sidebar"]):not([role="navigation"] [data-testid="conversation-list-sidebar"]) {
+  background-image: linear-gradient(180deg, rgba(20, 16, 29, 0.72) 0%, rgba(20, 16, 29, 0.56) 55%, rgba(20, 16, 29, 0.72) 100%) !important;
+  border: 1px solid rgba(163, 184, 239, 0.22) !important;
+  border-radius: 14px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body:not(.theme-light) [data-testid="conversation-list-sidebar"] div[class*="sticky"],
+body:not(.theme-light) div[role="navigation"][aria-label="Sidebar"] div[class*="sticky"] {
+  background-color: rgba(20, 16, 29, 0.84) !important;
+}
+
+:is([data-testid="conversation-list-sidebar"], div[role="navigation"][aria-label="Sidebar"]) :is([class~="bg-sidebar-secondary"], [data-selected="true"]) {
+  border-color: rgba(230, 169, 189, 0.52) !important;
+  border-radius: 10px !important;
+}
+
+body:not(.theme-light) :is(button[data-project-card="true"], [data-testid="project-header"]) {
+  background-color: rgba(71, 50, 92, 0.44) !important;
+  border-radius: 10px !important;
+}
+
+body:not(.theme-light) :is(button[data-project-card="true"], [data-testid="project-header"]):hover {
+  background-color: rgba(71, 50, 92, 0.68) !important;
+}
+
+body:not(.theme-light) :is(a, button, [role="button"])[class*="bg-card"]:not([data-project-card="true"]) {
+  background: linear-gradient(135deg, rgba(71, 50, 92, 0.78), rgba(27, 22, 38, 0.82)) !important;
+  border-color: rgba(156, 213, 201, 0.46) !important;
+  border-radius: 10px !important;
+}
+
+body:not(.theme-light) :is(a, button, [role="button"])[class*="bg-card"]:not([data-project-card="true"]):hover {
+  border-color: #E6A9BD !important;
+}
+
+body:not(.theme-light):not([data-has-browser-hole="true"]) .browser-hole-ancestor[data-side-panel-focus-scope="true"]:not([data-has-browser-hole="true"]) {
+  background-color: rgba(20, 16, 29, 0.42) !important;
+  border-color: rgba(156, 213, 201, 0.18) !important;
+  border-radius: 14px !important;
+}
+
+body:not(.theme-light):not([data-has-browser-hole="true"]) .agy-sheet[data-side-panel-maximized="true"] .browser-hole-ancestor[data-side-panel-focus-scope="true"]:not([data-has-browser-hole="true"]) {
+  background-color: rgba(20, 16, 29, 0.56) !important;
+}
+
+body:not(.theme-light) [data-side-panel-focus-scope="true"] [class~="bg-card"]:not(button):not([role="button"]):not(a):not(.agy-overlay):not(.surface-glass):not(.surface-opaque):not(.surface-composer-card):not([role="menu"]):not([role="listbox"]):not([role="dialog"]):not([role="alertdialog"]):not([role="tooltip"]):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-mention-menu]) {
+  background-color: rgba(27, 22, 38, 0.42) !important;
+}
+
+body.theme-light [data-side-panel-focus-scope="true"] [class~="bg-card"]:not(button):not([role="button"]):not(a):not(.agy-overlay):not(.surface-glass):not(.surface-opaque):not(.surface-composer-card):not([role="menu"]):not([role="listbox"]):not([role="dialog"]):not([role="alertdialog"]):not([role="tooltip"]):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-mention-menu]) {
+  background-color: rgba(252, 245, 248, 0.56) !important;
+}
+
+html body .agy-sheet[data-sheet-inset] [data-main-content-body] {
+  border-radius: 14px !important;
+  border-color: rgba(163, 184, 239, 0.16) !important;
+}
+
+body:not(.theme-light) :is(.leading-relaxed, [class*="prose"]):not(label):not(span):not(:is(.leading-relaxed, [class*="prose"]) *):not(:is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-popover-popup], [data-hover-card-popup], [data-select-popup], [data-mention-menu], .agy-overlay, .surface-glass, .surface-opaque) *) {
+  background-color: rgba(27, 22, 38, 0.68) !important;
+  border: 1px solid rgba(163, 184, 239, 0.22) !important;
+  border-radius: 12px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body:not(.theme-light) :is(.surface-composer, [class~="p-px"][class~="bg-card-border"]:not(.agy-user-bubble-frame)) {
+  background-color: rgba(20, 16, 29, 0.86) !important;
+  background-image: linear-gradient(135deg, rgba(29, 23, 41, 0.88) 0%, rgba(20, 16, 29, 0.84) 100%) !important;
+  border: 1px solid rgba(156, 213, 201, 0.46) !important;
+  border-radius: 16px !important;
+  overflow: visible !important;
+}
+
+body.theme-light :is(.surface-composer, [class~="p-px"][class~="bg-card-border"]:not(.agy-user-bubble-frame)) {
+  background-color: rgba(244, 231, 236, 0.90) !important;
+  background-image: linear-gradient(180deg, rgba(252, 245, 248, 0.92) 0%, rgba(244, 231, 236, 0.88) 100%) !important;
+  border: 1px solid rgba(125, 72, 109, 0.28) !important;
+  border-radius: 16px !important;
+  overflow: visible !important;
+}
+
+body:not(.theme-light) :is(.surface-composer > .surface-composer-card, [class~="p-px"][class~="bg-card-border"]:not(.agy-user-bubble-frame) > [class~="bg-card"]:not([role="listbox"]):not([data-mention-menu])) {
+  background-image: linear-gradient(125deg, rgba(71, 50, 92, 0.72) 0%, rgba(27, 22, 38, 0.68) 52%, rgba(230, 169, 189, 0.16) 100%) !important;
+  border-radius: 15px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body:not(.theme-light) :is(.agy-user-bubble, [data-testid="user-message-bubble"], [class*="group/user-input-step"] [class*="bg-card-border"] > [class~="bg-card"], [data-testid="user-input-step"] [class*="bg-card-border"] > [class~="bg-card"]) {
+  background: linear-gradient(135deg, rgba(71, 50, 92, 0.72), rgba(27, 22, 38, 0.68)) !important;
+  border: 1px solid rgba(156, 213, 201, 0.44) !important;
+  border-radius: 16px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body:not(.theme-light) :is([class*="code-block"]:not(.code-block), pre > div[class*="rounded-xl"][class*="bg-muted"], pre > div[class*="rounded-lg"][class*="bg-muted"], .leading-relaxed div[class*="rounded-xl"][class*="bg-muted"], .leading-relaxed div[class*="rounded-lg"][class*="bg-muted"], pre > code:only-child) {
+  background-color: rgba(20, 16, 29, 0.74) !important;
+  border-color: rgba(156, 213, 201, 0.24) !important;
+  border-radius: 10px !important;
+}
+
+body:not(.theme-light) :is(pre > div[class*="rounded-xl"][class*="bg-muted"], .leading-relaxed div[class*="rounded-xl"][class*="bg-muted"]) > div:first-child {
+  background-color: rgba(71, 50, 92, 0.42) !important;
+  border-bottom-color: rgba(156, 213, 201, 0.18) !important;
+  color: #E6A9BD !important;
+}
+
+body:not(.theme-light) :not(pre) > code {
+  background-color: rgba(71, 50, 92, 0.56) !important;
+  color: #E6A9BD !important;
+}
+
+body:not(.theme-light) .leading-relaxed :is(h1, h2, h3) {
+  color: #F1E8EE !important;
+}
+
+:is(button, a, input, textarea, select, [role="button"], [tabindex]):focus-visible:not(.no-focus-ring) {
+  outline: 2px solid rgba(230, 169, 189, 0.72) !important;
+}
+
+body:not(.theme-light) [data-testid="voice-live-pill"]:not([class*="bg-red"]),
+body:not(.theme-light) button[data-testid="send-button"]:not(:disabled),
+body:not(.theme-light) button[data-tooltip-id*="input-send-button"]:not([data-tooltip-id*="record"]):not([data-tooltip-id*="cancel"]):not(:disabled) {
+  background: #E6A9BD !important;
+  color: #16161D !important;
+  box-shadow: 0 2px 12px rgba(230, 169, 189, 0.34) !important;
+}
+
+
+body:not(.theme-light) ::-webkit-scrollbar-thumb {
+  background: rgba(156, 213, 201, 0.36);
+}
+body:not(.theme-light) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 169, 189, 0.58);
+}
+
+body:not(.theme-light) :is(.agy-overlay, .surface-glass, .surface-opaque:not([data-testid="title-menu-bar"]):not(button):not([role="button"]), [role="dialog"], [role="alertdialog"], [role="menu"]:not(:empty), [role="listbox"]:not(:empty), [role="tooltip"], .compact-tooltip, [data-popover-popup], [data-select-popup], [data-hover-card-popup], [data-testid="title-menu-bar"] [data-browser-occluder="true"], div[class*="bg-background"][class*="shadow-lg"], div[class*="bg-background"][class*="shadow-xl"], div[class*="bg-background"][class*="shadow-2xl"], .px-menu-content:not(:empty)) {
+  background-color: rgba(29, 23, 41, 0.97) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.15) !important;
+  border-color: rgba(163, 184, 239, 0.22) !important;
+  border-radius: 12px !important;
+}
+
+body:not(.theme-light) .px-menu-item:is(:hover, :focus, [data-highlighted]),
+body:not(.theme-light) .px-listbox-item:is(:hover, :focus, [data-highlighted], [aria-selected="true"]) {
+  background-color: rgba(71, 50, 92, 0.80) !important;
+}
+
+/* Light mode surface tokens */
+body.theme-light,
+body.theme-light[data-agy-theme],
+body.theme-light[data-agy-theme] .agy-inset-shell {
+  --primary: #7D486D !important;
+  --sidebar: rgba(244, 231, 236, 0.74) !important;
+  --sidebar-secondary: rgba(228, 206, 215, 0.78) !important;
+  --card: rgba(252, 245, 248, 0.78) !important;
+  --card-border: rgba(125, 72, 109, 0.16) !important;
+  --card-edge: rgba(125, 72, 109, 0.12) !important;
+  --border: rgba(125, 72, 109, 0.12) !important;
+  --glass: rgba(252, 245, 248, 0.88) !important;
+  --glass-border: rgba(125, 72, 109, 0.22) !important;
+  --onyx-frame: rgba(250, 240, 244, 0.90) !important;
+  --onyx-raised: rgba(252, 245, 248, 0.94) !important;
+}
+
+body.theme-light::before {
+  background-image:
+    radial-gradient(52% 48% at 86% 18%, rgba(250, 240, 244, 0.37) 0%, rgba(250, 240, 244, 0.68) 100%),
+    linear-gradient(180deg, rgba(250, 240, 244, 0.37) 0%, rgba(250, 240, 244, 0.68) 100%) !important;
+}
+
+body.theme-light [data-testid="title-menu-bar"] {
+  background: rgba(244, 231, 236, 0.84) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-light :is([data-testid="conversation-list-sidebar"], [data-testid="settings-sidebar"], div[role="navigation"][aria-label="Sidebar"]):not([role="navigation"] [data-testid="conversation-list-sidebar"]) {
+  background-image: linear-gradient(180deg, rgba(244, 231, 236, 0.82) 0%, rgba(244, 231, 236, 0.68) 55%, rgba(250, 240, 244, 0.82) 100%) !important;
+  border-color: rgba(125, 72, 109, 0.18) !important;
+  border-radius: 14px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-light :is(.leading-relaxed, [class*="prose"]):not(label):not(span):not(:is(.leading-relaxed, [class*="prose"]) *):not(:is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-popover-popup], [data-hover-card-popup], [data-select-popup], [data-mention-menu], .agy-overlay, .surface-glass, .surface-opaque) *) {
+  background-color: rgba(252, 245, 248, 0.82) !important;
+  border-color: rgba(125, 72, 109, 0.16) !important;
+  border-radius: 12px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.theme-light :is(.agy-overlay, .surface-glass, .surface-opaque:not([data-testid="title-menu-bar"]):not(button):not([role="button"]), [role="dialog"], [role="alertdialog"], [role="menu"]:not(:empty), [role="listbox"]:not(:empty), [role="tooltip"], .compact-tooltip, [data-popover-popup], [data-select-popup], [data-hover-card-popup], [data-testid="title-menu-bar"] [data-browser-occluder="true"], div[class*="bg-background"][class*="shadow-lg"], div[class*="bg-background"][class*="shadow-xl"], div[class*="bg-background"][class*="shadow-2xl"], .px-menu-content:not(:empty)) {
+  background-color: rgba(250, 240, 244, 0.98) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.15) !important;
+  border-color: rgba(125, 72, 109, 0.24) !important;
+  border-radius: 12px !important;
+}
+
+/* Avatar sizing & tilt */
+[data-testid="agent-response"] :is(div[class~="px-2"][class~="py-1"]:has(> [data-markdown-root]), [data-bubble-side="agent"]:has([data-markdown-root])) {
+  margin-top: 26px !important;
+}
+
+[data-testid="agent-response"] :is(div[class~="px-2"][class~="py-1"]:has(> [data-markdown-root]), [data-bubble-side="agent"]:has([data-markdown-root]))::before {
+  top: -22px !important;
+  width: 36px !important;
+  height: 36px !important;
+  transform: rotate(-18deg) !important;
+  border-radius: 6px !important;
+}
+
+body .agy-user-bubble-frame:has(> [data-testid="user-message-bubble"]) {
+  margin-top: 30px !important;
+}
+
+body .agy-user-bubble-frame:has(> [data-testid="user-message-bubble"])::before {
+  top: -24px !important;
+  width: 36px !important;
+  height: 36px !important;
+  transform: rotate(18deg) !important;
+  border-radius: 6px !important;
+  border-color: rgba(156, 213, 201, 0.62) !important;
+}
+
+/* Keep rounded inner radius consistent */
+body:not(.theme-light) :is([class~="bg-card"]:not(button):not([role="button"]):not(a):not([class*="user-input"]):not([data-testid="conversation-list-sidebar"] *):not([role="navigation"] *):not(.agy-overlay):not(.surface-glass):not(.surface-opaque):not([role="tooltip"]):not([data-popover-popup]):not([data-select-popup]):not([data-hover-card-popup]):not([data-mention-menu])) {
+  border-radius: 13px !important;
+}
+
+
+
+/* Override preset backdrop-filter while window is unfocused/hidden */
+html.agy-window-idle body :is([data-testid="title-menu-bar"], [data-testid="conversation-list-sidebar"], [data-testid="settings-sidebar"], div[role="navigation"][aria-label="Sidebar"], .leading-relaxed, [class*="prose"], .surface-composer, .surface-composer-card, .agy-user-bubble, [data-testid="user-message-bubble"], .agy-overlay, .surface-glass, .surface-opaque, [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="tooltip"], [data-popover-popup], [data-select-popup], [data-hover-card-popup]) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* === LUMINA-CUSTOM-SURFACE-END === */

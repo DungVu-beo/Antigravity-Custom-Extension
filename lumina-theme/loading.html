@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html data-mode="{{MODE}}">
+<head>
+<meta charset="utf-8">
+<style>
+  :root,html[data-mode="dark"]{--bg:#171421;--fg:#F1E8EE;--muted:#D4C3CF;--accent:#E6A9BD;--wave1:#47325C;--wave2:#A3B8EF;--glow:rgba(71, 50, 92,0.34);--track:rgba(163, 184, 239,0.16);}
+  html[data-mode="light"]{--bg:#F3E4EA;--fg:#3E3442;--muted:#6F5F6D;--accent:#7D486D;--wave1:#7D486D;--wave2:#6F5F6D;--glow:rgba(250, 240, 244,0.72);--track:rgba(62, 52, 66,0.14);}
+  *{box-sizing:border-box;}
+  body{position:relative;margin:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,var(--glow) 0%,var(--bg) 68%);background-color:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-app-region:drag;-webkit-user-select:none;}
+  #water-bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity 280ms ease;}
+  .content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;}
+  .emblem{width:84px;height:84px;margin-bottom:18px;will-change:transform;animation:float 3.2s ease-in-out infinite;}
+  .wave-back{animation:drift 4.5s ease-in-out infinite;transform-origin:center;}
+  .wave-front{animation:drift 3.4s ease-in-out infinite reverse;transform-origin:center;}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0);}50%{transform:translate3d(0,-4px,0);}}
+  @keyframes drift{0%,100%{transform:translate3d(-2px,0,0);}50%{transform:translate3d(2px,0,0);}}
+  .title{font-size:11px;font-weight:600;letter-spacing:0.28em;color:var(--muted);margin-bottom:14px;text-transform:uppercase;}
+  .bar{width:176px;height:3px;border-radius:999px;background:var(--track);overflow:hidden;margin-bottom:12px;}
+  .bar-fill{width:48%;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--wave1),var(--wave2),var(--accent));will-change:transform;animation:slide 1.7s ease-in-out infinite;}
+  @keyframes slide{0%{transform:translate3d(-110%,0,0);}100%{transform:translate3d(220%,0,0);}}
+  .sub{font-size:12px;color:var(--muted);opacity:0.85;}
+  @media (prefers-reduced-motion:reduce){.emblem,.wave-back,.wave-front,.bar-fill{animation:none!important;}.bar-fill{width:60%;transform:translate3d(33%,0,0);}}
+</style>
+</head>
+<body>
+  <canvas id="water-bg" aria-hidden="true"></canvas>
+  <div class="content">
+    <svg class="emblem" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="48" cy="42" r="24" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.25"/>
+      <path d="M48 22C34 22 36.5 52 25.5 63.5C21.5 67.5 25.8 68.8 28.6 66.8C39.2 59.5 38.5 46.5 48 46.5C57.5 46.5 56.8 59.5 67.4 66.8C70.2 68.8 74.5 67.5 70.5 63.5C59.5 52 62 22 48 22Z" fill="var(--fg)" fill-opacity="0.92"/>
+      <path class="wave-back" d="M12 68C22 61 32 61 42 67C52 73 64 73 84 65" stroke="var(--wave2)" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65"/>
+      <path class="wave-front" d="M16 74C28 68 38 75 50 71C62 67 71 70 80 74" stroke="var(--wave1)" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="title">Antigravity</div>
+    <div class="bar"><div class="bar-fill"></div></div>
+    <div class="sub">Ready for New World...</div>
+  </div>
+  <script>
+(function(){
+var d=document,rAF=requestAnimationFrame,cAF=cancelAnimationFrame;
+if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var cv=d.getElementById("water-bg");if(!cv)return;
+var opt={alpha:true,antialias:false,depth:false,stencil:false,powerPreference:"low-power"};
+var gl=cv.getContext("webgl2",opt)||cv.getContext("webgl",opt);if(!gl)return;
+var isLight=d.documentElement.getAttribute("data-mode")==="light";
+var vsSrc="attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}";
+var fsSrc=[
+"precision mediump float;",
+"varying vec2 vUv;",
+"uniform vec2 uRes;uniform float uTime,uInt,uLight;uniform vec3 uToneA,uToneB;uniform vec4 uRip[3];",
+"float wh(vec2 p,float t){float w1=sin(p.x*6.2+t*0.85+cos(p.y*4.4-t*0.55)*1.1),w2=sin(p.y*5.8-t*0.72+sin(p.x*3.7+t*0.48)*1.0),w3=sin((p.x*0.72-p.y*0.68)*9.6+t*1.15),w4=cos((p.x*0.64+p.y*0.76)*12.8-t*0.92);return (w1+w2)*0.34+(w3+w4)*0.16;}",
+"void main(){",
+"float asp=uRes.x/max(uRes.y,1.0),cw=0.0;vec2 cn=vec2(0.0);",
+"for(int i=0;i<3;i++){vec4 rp=uRip[i];if(rp.w>0.001){vec2 d0=vUv-rp.xy,dc=vec2(d0.x*asp,d0.y);float d=length(dc),r=rp.z*0.46,v=exp(-pow((d-r)*11.5,2.0))*(0.55+0.45*cos((d-r)*58.0))*exp(-rp.z*1.45)*rp.w;cw+=v;cn+=(dc/(d+0.02))*v;}}",
+"vec2 wp=vec2(vUv.x*asp,vUv.y)+cn*0.018;float eps=0.014,hC=wh(wp,uTime),hX=wh(wp+vec2(eps,0.0),uTime),hY=wh(wp+vec2(0.0,eps),uTime);",
+"float caus=pow(clamp(1.0-abs(hC)*1.45,0.0,1.0),3.0)*0.52+smoothstep(0.35,1.35,length(vec2(hX-hC,hY-hC)/eps))*0.28;",
+"float shim=0.5+0.5*sin(wp.x*3.2+wp.y*2.7+uTime*0.45);",
+"vec3 wCol=mix(mix(vec3(0.08,0.42,0.68),uToneA,0.32),mix(vec3(0.45,0.88,0.99),uToneB,0.28),clamp(caus+shim*0.35,0.0,1.0));",
+"vec3 mem=(wCol*0.24+mix(vec3(0.70,0.95,1.0),uToneB,0.22)*(caus*0.44+cw*0.62))*uInt;",
+"float lum=dot(mem,vec3(0.2126,0.7152,0.0722)),cap=(uLight>0.5?0.22:0.30)*min(uInt,1.2);if(lum>cap&&lum>0.0001)mem*=cap/lum;",
+"float al=clamp((caus*0.36+cw*0.52+0.05)*uInt,0.0,0.68);if(uLight>0.5){mem=mix(uToneA*0.38,mem*0.42,0.55);al*=0.55;}",
+"gl_FragColor=vec4(mem,al);}"
+].join("\n");
+function mk(t,s){var h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);return gl.getShaderParameter(h,gl.COMPILE_STATUS)?h:null;}
+var vs=mk(gl.VERTEX_SHADER,vsSrc),fs=mk(gl.FRAGMENT_SHADER,fsSrc);if(!vs||!fs)return;
+var pg=gl.createProgram();gl.attachShader(pg,vs);gl.attachShader(pg,fs);gl.linkProgram(pg);if(!gl.getProgramParameter(pg,gl.LINK_STATUS))return;
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+var lc=gl.getAttribLocation(pg,"aPos");gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,2,gl.FLOAT,false,0,0);
+var u=function(n){return gl.getUniformLocation(pg,n);},uR=u("uRes"),uT=u("uTime"),uI=u("uInt"),uL=u("uLight"),uA=u("uToneA"),uB=u("uToneB"),uP=u("uRip");
+function resize(){var w=Math.max(2,Math.min(960,Math.round(innerWidth*0.65))),h=Math.max(2,Math.min(540,Math.round(innerHeight*0.65)));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}}
+resize();addEventListener("resize",resize,{passive:true});
+var tA=isLight?[0.490,0.282,0.427]:[0.612,0.835,0.788],tB=isLight?[0.243,0.204,0.259]:[0.902,0.663,0.741];
+var rips=[[0.52,0.52,-0.85,0.82],[0.36,0.60,-2.6,0],[0.66,0.40,-4.4,0]],rBuf=new Float32Array(12);
+var t0=performance.now(),last=0,nd=1.6,ri=1,raf=0,on=1,pts=[[0.5,0.5],[0.36,0.58],[0.65,0.44],[0.45,0.38],[0.58,0.62]];
+function stp(){if(raf){cAF(raf);raf=0;}}
+function wk(){if(on&&!d.hidden&&!raf)raf=rAF(frm);}
+d.addEventListener("visibilitychange",function(){if(d.hidden)stp();else wk();});
+function frm(now){
+raf=0;if(!on||d.hidden)return;
+if(last&&now-last<32){raf=rAF(frm);return;}last=now;
+var t=(now-t0)*0.001;if(t>=nd){var p=pts[ri%5];rips[ri%3]=[p[0],p[1],t,0.78];ri++;nd=t+2.35;}
+for(var i=0;i<3;i++){var q=rips[i],g=t-q[2],a=q[3]>0&&g>=0&&g<4.5;rBuf[i*4]=q[0];rBuf[i*4+1]=q[1];rBuf[i*4+2]=a?g:0;rBuf[i*4+3]=a?q[3]:0;}
+gl.useProgram(pg);gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,t);gl.uniform1f(uI,0.58);gl.uniform1f(uL,isLight?1:0);
+gl.uniform3f(uA,tA[0],tA[1],tA[2]);gl.uniform3f(uB,tB[0],tB[1],tB[2]);gl.uniform4fv(uP,rBuf);
+gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(cv.style.opacity!=="1")cv.style.opacity="1";
+raf=rAF(frm);
+}
+wk();addEventListener("pagehide",function(){on=0;stp();});
+})();
+  </script>
+</body>
+</html>
